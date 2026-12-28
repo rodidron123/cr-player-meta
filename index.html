@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мета Clash Royale — подбор под игрока</title>
+<style>
+  :root{
+    --bg:#0b0e17; --card:#1b2133; --border:#2a3357;
+    --muted:#8f98ab; --gold:#ffd166; --green:#4ade80; --red:#f87171;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:14px;background:var(--bg);color:#fff;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .banner{display:inline-block;background:linear-gradient(90deg,#ffd166,#f59e0b);
+    color:#3b2f00;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:700}
+  h1{font-size:1.55rem;margin:8px 0 2px}
+  .sub{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  input,select,button{padding:10px;border-radius:10px;border:1px solid var(--border);
+    background:#12172b;color:#fff;font-size:.92rem}
+  .btn-find{grid-column:1/-1;border:none;background:linear-gradient(90deg,#4ade80,#22c55e);
+    color:#06220f;font-weight:800;cursor:pointer}
+  .btn-refresh{grid-column:1/-1;border:none;background:#2a3357;
+    color:#fff;font-weight:700;cursor:pointer}
+  .player-box{display:none;background:#141a30;border:1px solid var(--border);
+    border-radius:14px;padding:12px;margin-bottom:12px}
+  .badge{display:inline-block;padding:3px 8px;border-radius:999px;
+    background:#2a3357;font-size:.72rem;color:#cdd6ff}
+  .section-title{font-weight:800;margin:14px 0 8px}
+  .deck{background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:12px;margin-bottom:12px}
+  .deck-head{display:flex;justify-content:space-between;gap:8px}
+  .deck-title{font-weight:800;font-size:1.02rem}
+  .win{background:#12331f;color:var(--green);border-radius:12px;padding:6px 10px;
+    font-weight:800;font-size:.82rem;white-space:nowrap;height:fit-content}
+  .meta-line{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);
+    font-size:.78rem;margin:8px 0;align-items:center}
+  .pill{background:#26304f;color:#cbd5ff;padding:2px 8px;border-radius:999px}
+  .cards{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .c{position:relative;width:80px;border-radius:10px;padding:6px 4px;text-align:center;
+    font-size:.68rem;background:#11162a;border:1px solid var(--border);line-height:1.2}
+  .c .lv{position:absolute;top:4px;left:4px;background:#000a;border-radius:6px;
+    padding:1px 4px;font-weight:700;font-size:.6rem}
+  .c.ok{border-color:var(--green)}
+  .c.warn{border-color:#fbbf24}
+  .c.bad{border-color:var(--red);opacity:.6}
+  .copy{margin-top:10px;width:100%;padding:10px;border:none;border-radius:10px;
+    background:#ffb4c8;color:#111;font-weight:700;cursor:pointer}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="banner">🎄 Новогодний вайп · Санкт-Петербург</div>
+<h1>Мета Clash Royale</h1>
+<div class="sub" id="metaInfo">Загрузка...</div>
+
+<div class="row">
+  <input id="search" placeholder="Поиск по карте...">
+  <select id="archetype"><option value="">Все архетипы</option></select>
+  <button class="btn-refresh" onclick="refreshAll()">🔄 Обновить</button>
+</div>
+
+<div class="row">
+  <input id="tag" placeholder="Тег игрока (#XXXXXX)" autocomplete="off">
+  <input id="minLevel" type="number" min="1" max="16" value="16" title="Макс. уровень 16">
+  <button class="btn-find" id="btnFind" onclick="applyPlayer()">🎯 Подобрать под игрока</button>
+</div>
+
+<div class="player-box" id="playerBox"></div>
+<div class="section-title">🎁 Сильные колоды</div>
+<div id="decks"></div>
+
+<script>
+const GH_OWNER = "rodidron123";
+const GH_REPO  = "cr-player-meta";
+const GH_PAT   = "ВСТАВЬ_СЮДА_СВОЙ_ТОКЕН";
+
+let META = [];
+let PLAYER = null;
+
+async function loadMeta(){
+  try{
+    const r = await fetch("data/meta_decks.json?ts=" + Date.now());
+    if(!r.ok) throw new Error();
+    const data = await r.json();
+    META = data.decks || [];
+    document.getElementById("metaInfo").textContent =
+      `Сезон ${data.season} · ${(data.updated_at||"").slice(0,16).replace("T"," ")} UTC · ${META.length} колод`;
+    buildArchetypes();
+    renderDecks();
+  }catch(e){
+    document.getElementById("metaInfo").textContent = "data/meta_decks.json не найден";
+  }
+}
+
+function buildArchetypes(){
+  const sel = document.getElementById("archetype");
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">Все архетипы</option>';
+  [...new Set(META.map(d => d.archetype).filter(Boolean))].sort()
+    .forEach(a => sel.insertAdjacentHTML("beforeend", `<option>${a}</option>`));
+  sel.value = cur;
+}
+
+async function applyPlayer(){
+  const tag = document.getElementById("tag").value.trim();
+  if(!tag){ alert("Введи тег игрока, например #ABC123"); return; }
+  if(GH_PAT.includes("ВСТАВЬ")){ alert("Вставь GitHub PAT в переменную GH_PAT"); return; }
+
+  const box = document.getElementById("playerBox");
+  const btn = document.getElementById("btnFind");
+  box.style.display = "block";
+  box.innerHTML = "Запрос отправлен в GitHub Actions. Подожди 20–30 сек и нажми «Обновить».";
+  btn.disabled = true;
+
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/dispatches`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${GH_PAT}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ event_type: "fetch-player", client_payload: { tag } })
+    });
+    if(!resp.ok) throw new Error("Ошибка GitHub API: " + resp.status);
+    box.innerHTML = "✅ Запрос отправлен. Через 20–30 сек нажми «Обновить».";
+  }catch(e){
+    box.innerHTML = `<span style="color:var(--red)">${e.message}</span>`;
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+async function loadPlayer(){
+  try{
+    const r = await fetch("data/player.json?ts=" + Date.now());
+    if(!r.ok) return null;
+    const p = await r.json();
+    const cards = {};
+    (p.cards || []).forEach(c => cards[c.name] = c.level);
+    PLAYER = {name:p.name, tag:p.tag, trophies:p.trophies, cards};
+    return p;
+  }catch(e){ return null; }
+}
+
+function renderDecks(){
+  const minLevel = parseInt(document.getElementById("minLevel").value) || 16;
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  const arch = document.getElementById("archetype").value;
+
+  let decks = META.filter(d => {
+    if(arch && d.archetype !== arch) return false;
+    if(q && !d.cards.some(c => c.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  if(PLAYER){
+    decks = decks.map(d => {
+      let ok=0, warn=0, bad=0;
+      const detail = d.cards.map(name => {
+        const lv = PLAYER.cards[name] || 0;
+        if(lv >= minLevel){ ok++; return {name, level:lv, status:"ok"}; }
+        if(lv > 0){ warn++; return {name, level:lv, status:"warn"}; }
+        bad++; return {name, level:0, status:"bad"};
+      });
+      return {...d, detail, ok, warn, bad};
+    })
+    .filter(d => d.ok + d.warn >= 5)
+    .sort((a,b) => (b.ok-a.ok) || (b.ok+b.warn)-(a.ok+a.warn) || (b.winrate||0)-(a.winrate||0));
+  }else{
+    decks = decks.sort((a,b) => (b.winrate||0)-(a.winrate||0));
+  }
+
+  document.getElementById("decks").innerHTML = decks.map(d => {
+    const items = d.detail || d.cards.map(n => ({name:n, level:0, status:"neutral"}));
+    const cardsHtml = items.map(c => {
+      const cls = PLAYER ? c.status : "";
+      const lv = PLAYER ? (c.level ? `ур.${c.level}` : "нет") : "";
+      return `<div class="c ${cls}">${lv ? `<span class="lv">${lv}</span>` : ""}<div>${c.name}</div></div>`;
+    }).join("");
+    const wr = d.winrate || 0;
+    return `<div class="deck">
+      <div class="deck-head">
+        <div class="deck-title">${d.name}</div>
+        <div class="win">${wr ? wr.toFixed(1)+"% побед" : "—"}</div>
+      </div>
+      <div class="meta-line">
+        ${d.archetype ? `<span class="pill">${d.archetype}</span>` : ""}
+        <span>⚡ ${d.avg_elixir || "?"}</span>
+        ${d.games ? `<span>${d.games.toLocaleString("ru-RU")} игр</span>` : ""}
+        ${d.source ? `<span>${d.source}</span>` : ""}
+      </div>
+      <div class="cards">${cardsHtml}</div>
+      ${d.deckLink ? `<button class="copy" onclick="navigator.clipboard.writeText('${d.deckLink}');this.textContent='✅ Скопировано!'">📋 Скопировать колоду</button>` : ""}
+    </div>`;
+  }).join("") || `<p class="sub">Ничего не найдено.</p>`;
+}
+
+async function refreshAll(){
+  await loadMeta();
+  const p = await loadPlayer();
+  if(p){
+    document.getElementById("playerBox").style.display = "block";
+    document.getElementById("playerBox").innerHTML = `<div class="row">
+      <div><b>${p.name}</b> <span class="badge">${p.tag}</span></div>
+      <div class="badge">🏆 ${p.trophies}</div>
+    </div>`;
+  }
+  renderDecks();
+}
+
+document.getElementById("search").addEventListener("input", renderDecks);
+document.getElementById("archetype").addEventListener("change", renderDecks);
+document.getElementById("minLevel").addEventListener("change", renderDecks);
+
+loadMeta();
+</script>
+</body>
+</html>

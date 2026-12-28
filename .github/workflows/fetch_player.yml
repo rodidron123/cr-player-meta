@@ -1,0 +1,32 @@
+name: Fetch Player
+
+on:
+  repository_dispatch:
+    types: [fetch-player]
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch player
+        env:
+          CR_API_TOKEN: ${{ secrets.CR_API_TOKEN }}
+          PLAYER_TAG: ${{ github.event.client_payload.tag }}
+        run: |
+          CLEAN=$(echo "$PLAYER_TAG" | sed 's/#/%23/')
+          mkdir -p data
+          curl -s -H "Authorization: Bearer $CR_API_TOKEN" \
+            "https://proxy.royaleapi.dev/v1/players/$CLEAN" \
+            > data/player.json
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add data/player.json
+          git diff --staged --quiet || git commit -m "chore: fetch player ${{ github.event.client_payload.tag }}"
+          git push

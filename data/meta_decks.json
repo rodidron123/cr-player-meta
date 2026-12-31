@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "season": "2026-12",
-  "updated_at": "2026-12-31T13:12:57Z",
+  "updated_at": "2026-12-31T13:30:31Z",
   "source": "official_ranked_battlelogs",
   "sample": {
     "mode": "ranked",
@@ -9,8 +9,8 @@
     "seed_leaderboard": "current",
     "players_requested": 100,
     "players_fetched": 100,
-    "battle_count": 2029,
-    "observations": 4058,
+    "battle_count": 2030,
+    "observations": 4060,
     "unique_variants": 426
   },
   "decks": [
@@ -44,6 +44,16 @@
         "Goblin Hut",
         "Goblin Demolisher",
         "Mega Knight"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000000,
@@ -93,6 +103,16 @@
         "Barbarian Barrel",
         "Poison"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000006,
         26000093,
@@ -140,6 +160,16 @@
         "Tornado",
         "Skeleton Dragons",
         "Guards"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000063,
@@ -191,6 +221,16 @@
         "Wall Breakers",
         "Cannon"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000040,
         26000000,
@@ -240,6 +280,16 @@
         "Lightning",
         "Skeletons",
         "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000000,
@@ -291,6 +341,16 @@
         "Giant Snowball",
         "Void"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000037,
         26000006,
@@ -341,6 +401,16 @@
         "Mega Knight",
         "Arrows"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000008,
         26000001,
@@ -388,6 +458,16 @@
         "Fire Spirit",
         "Lightning",
         "Barbarian Barrel"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000006,
@@ -439,6 +519,16 @@
         "The Log",
         "Skeletons"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000021,
         26000000,
@@ -486,6 +576,16 @@
         "Ronin",
         "Zap",
         "Barbarians"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000050,
@@ -536,6 +636,16 @@
         "Fireball",
         "Fisherman"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000044,
         26000077,
@@ -556,12 +666,12 @@
     {
       "name": "Ледяной колдун (герой) + Пушка (эво) + Летучие мыши (эво)",
       "archetype": "Другие",
-      "winrate": 56.5,
-      "meta_score": 50.15,
-      "wins": 135,
+      "winrate": 56.7,
+      "meta_score": 50.34,
+      "wins": 136,
       "losses": 104,
       "draws": 0,
-      "games": 239,
+      "games": 240,
       "avg_elixir": 3.0,
       "source": "Рейтинговые бои",
       "cards": [
@@ -583,6 +693,16 @@
         "Lightning",
         "Skeletons",
         "Barbarian Barrel"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000000,
@@ -634,6 +754,16 @@
         "Bandit",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000004,
         26000108,
@@ -682,6 +812,16 @@
         "Goblin Demolisher",
         "Ram Rider"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000008,
         26000108,
@@ -699,6 +839,64 @@
         28000008
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000008;26000108;26000042;26000046;26000083;26000004;26000095;26000051"
+    },
+    {
+      "name": "Королевские кабаны (эво) + Королева лучниц (эво) + Пушка",
+      "archetype": "Свиньи",
+      "winrate": 55.5,
+      "meta_score": 49.57,
+      "wins": 151,
+      "losses": 121,
+      "draws": 0,
+      "games": 272,
+      "avg_elixir": 2.9,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Пушка",
+        "Королевские кабаны",
+        "Королева лучниц",
+        "Землетрясение",
+        "Королевская почта",
+        "Бревно",
+        "Скелеты",
+        "Ледяной дух"
+      ],
+      "card_names_en": [
+        "Cannon",
+        "Royal Hogs",
+        "Archer Queen",
+        "Earthquake",
+        "Royal Delivery",
+        "The Log",
+        "Skeletons",
+        "Ice Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        27000000,
+        26000059,
+        26000072,
+        28000014,
+        28000018,
+        28000011,
+        26000010,
+        26000030
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        26000059,
+        26000072
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000059;26000072;28000014;28000018;28000011;26000010;26000030"
     },
     {
       "name": "Боевой таран (эво) + Королева лучниц (эво) + Варвары",
@@ -731,6 +929,16 @@
         "Heal Spirit",
         "Elixir Collector"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000008,
         26000036,
@@ -749,62 +957,14 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000008;26000036;26000072;26000050;26000046;28000001;28000016;27000007"
     },
     {
-      "name": "Королевские кабаны (эво) + Королева лучниц (эво) + Пушка",
-      "archetype": "Свиньи",
-      "winrate": 55.0,
-      "meta_score": 49.04,
-      "wins": 148,
-      "losses": 121,
-      "draws": 0,
-      "games": 269,
-      "avg_elixir": 2.9,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Пушка",
-        "Королевские кабаны",
-        "Королева лучниц",
-        "Землетрясение",
-        "Королевская почта",
-        "Бревно",
-        "Скелеты",
-        "Ледяной дух"
-      ],
-      "card_names_en": [
-        "Cannon",
-        "Royal Hogs",
-        "Archer Queen",
-        "Earthquake",
-        "Royal Delivery",
-        "The Log",
-        "Skeletons",
-        "Ice Spirit"
-      ],
-      "card_ids": [
-        27000000,
-        26000059,
-        26000072,
-        28000014,
-        28000018,
-        28000011,
-        26000010,
-        26000030
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        26000059,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000059;26000072;28000014;28000018;28000011;26000010;26000030"
-    },
-    {
       "name": "Кладбище + Вышибала (герой) + Гигантский снежок (эво)",
       "archetype": "Кладбище",
-      "winrate": 66.7,
-      "meta_score": 48.78,
-      "wins": 20,
-      "losses": 10,
+      "winrate": 65.6,
+      "meta_score": 48.31,
+      "wins": 21,
+      "losses": 11,
       "draws": 0,
-      "games": 30,
+      "games": 32,
       "avg_elixir": 4.0,
       "source": "Рейтинговые бои",
       "cards": [
@@ -826,6 +986,16 @@
         "Zappies",
         "Night Witch",
         "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000017,
@@ -877,6 +1047,16 @@
         "Barbarian Barrel",
         "Lightning"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000049,
         26000023,
@@ -895,6 +1075,64 @@
         27000006
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000049;26000023;27000006;26000000;26000010;26000107;28000015;28000007"
+    },
+    {
+      "name": "Гигантский снежок (эво) + Гоблинский бур (эво) + Little Prince",
+      "archetype": "Другие",
+      "winrate": 56.0,
+      "meta_score": 47.51,
+      "wins": 75,
+      "losses": 59,
+      "draws": 0,
+      "games": 134,
+      "avg_elixir": 2.9,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Гигантский снежок",
+        "Little Prince",
+        "Гоблинский бур",
+        "Скелеты",
+        "Огненный дух",
+        "Void",
+        "Рыцарь",
+        "Башня-бомбежка"
+      ],
+      "card_names_en": [
+        "Giant Snowball",
+        "Little Prince",
+        "Goblin Drill",
+        "Skeletons",
+        "Fire Spirit",
+        "Void",
+        "Knight",
+        "Bomb Tower"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        28000017,
+        26000093,
+        27000013,
+        26000010,
+        26000031,
+        28000023,
+        26000000,
+        27000004
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        28000017,
+        27000013
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000017;26000093;27000013;26000010;26000031;28000023;26000000;27000004"
     },
     {
       "name": "Всадница на баране + Королевский призрак (эво) + Разряд (эво)",
@@ -927,6 +1165,16 @@
         "Bandit",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000050,
         26000108,
@@ -943,54 +1191,6 @@
         28000008
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000050;26000108;28000008;26000083;28000023;26000051;26000046;28000015"
-    },
-    {
-      "name": "Гигантский снежок (эво) + Гоблинский бур (эво) + Little Prince",
-      "archetype": "Другие",
-      "winrate": 55.6,
-      "meta_score": 47.16,
-      "wins": 74,
-      "losses": 59,
-      "draws": 0,
-      "games": 133,
-      "avg_elixir": 2.9,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Гигантский снежок",
-        "Little Prince",
-        "Гоблинский бур",
-        "Скелеты",
-        "Огненный дух",
-        "Void",
-        "Рыцарь",
-        "Башня-бомбежка"
-      ],
-      "card_names_en": [
-        "Giant Snowball",
-        "Little Prince",
-        "Goblin Drill",
-        "Skeletons",
-        "Fire Spirit",
-        "Void",
-        "Knight",
-        "Bomb Tower"
-      ],
-      "card_ids": [
-        28000017,
-        26000093,
-        27000013,
-        26000010,
-        26000031,
-        28000023,
-        26000000,
-        27000004
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        28000017,
-        27000013
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000017;26000093;27000013;26000010;26000031;28000023;26000000;27000004"
     },
     {
       "name": "Всадница на баране + Громовержец (герой) + Дракончик (эво)",
@@ -1022,6 +1222,16 @@
         "Bandit",
         "P.E.K.K.A",
         "Void"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000015,
@@ -1073,6 +1283,16 @@
         "Goblin Barrel",
         "Void"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000065,
@@ -1091,52 +1311,61 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000065;26000026;26000030;28000011;26000010;28000004;28000023"
     },
     {
-      "name": "Всадница на баране + Дракончик (эво) + Рыцарь (эво)",
+      "name": "Всадница на баране + Королева лучниц (эво) + Разряд",
       "archetype": "Таран",
-      "winrate": 54.8,
-      "meta_score": 45.24,
-      "wins": 57,
-      "losses": 47,
+      "winrate": 68.4,
+      "meta_score": 46.01,
+      "wins": 13,
+      "losses": 6,
       "draws": 0,
-      "games": 104,
-      "avg_elixir": 3.6,
+      "games": 19,
+      "avg_elixir": 3.5,
       "source": "Рейтинговые бои",
       "cards": [
-        "Дракончик",
+        "Разряд",
         "Barbarian King",
-        "Рыцарь",
+        "Королева лучниц",
+        "Бандитка",
         "Всадница на баране",
-        "Void",
-        "Подрывник",
-        "Скелеты",
-        "Ярость"
+        "Королевский призрак",
+        "Варварская бочка",
+        "Дух исцеления"
       ],
       "card_names_en": [
-        "Baby Dragon",
+        "Zap",
         "Barbarian King",
-        "Knight",
+        "Archer Queen",
+        "Bandit",
         "Ram Rider",
-        "Void",
-        "Bomber",
-        "Skeletons",
-        "Rage"
+        "Royal Ghost",
+        "Barbarian Barrel",
+        "Heal Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
-        26000015,
+        28000008,
         26000108,
-        26000000,
+        26000072,
+        26000046,
         26000051,
-        28000023,
-        26000013,
-        26000010,
-        28000002
+        26000050,
+        28000015,
+        28000016
       ],
       "hero_card_ids": [],
       "evolution_card_ids": [
-        26000015,
-        26000000
+        26000072
       ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000015;26000108;26000000;26000051;28000023;26000013;26000010;28000002"
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000008;26000108;26000072;26000046;26000051;26000050;28000015;28000016"
     },
     {
       "name": "Кладбище + Вышибала (герой) + Гигантский снежок (эво)",
@@ -1169,6 +1398,16 @@
         "Guards",
         "Arrows"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000017,
         26000034,
@@ -1189,51 +1428,120 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000017;26000034;26000007;26000003;28000010;26000052;26000025;28000001"
     },
     {
-      "name": "Всадница на баране + Королева лучниц (эво) + Разряд",
+      "name": "Всадница на баране + Дракончик (эво) + Рыцарь (эво)",
       "archetype": "Таран",
-      "winrate": 68.8,
-      "meta_score": 44.4,
-      "wins": 11,
-      "losses": 5,
+      "winrate": 54.4,
+      "meta_score": 44.77,
+      "wins": 56,
+      "losses": 47,
       "draws": 0,
-      "games": 16,
-      "avg_elixir": 3.5,
+      "games": 103,
+      "avg_elixir": 3.6,
       "source": "Рейтинговые бои",
       "cards": [
-        "Разряд",
+        "Дракончик",
         "Barbarian King",
-        "Королева лучниц",
-        "Бандитка",
+        "Рыцарь",
         "Всадница на баране",
-        "Королевский призрак",
-        "Варварская бочка",
-        "Дух исцеления"
+        "Void",
+        "Подрывник",
+        "Скелеты",
+        "Ярость"
       ],
       "card_names_en": [
-        "Zap",
+        "Baby Dragon",
         "Barbarian King",
-        "Archer Queen",
-        "Bandit",
+        "Knight",
         "Ram Rider",
-        "Royal Ghost",
-        "Barbarian Barrel",
-        "Heal Spirit"
+        "Void",
+        "Bomber",
+        "Skeletons",
+        "Rage"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
-        28000008,
+        26000015,
         26000108,
-        26000072,
-        26000046,
+        26000000,
         26000051,
-        26000050,
-        28000015,
-        28000016
+        28000023,
+        26000013,
+        26000010,
+        28000002
       ],
       "hero_card_ids": [],
       "evolution_card_ids": [
-        26000072
+        26000015,
+        26000000
       ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000008;26000108;26000072;26000046;26000051;26000050;28000015;28000016"
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000015;26000108;26000000;26000051;28000023;26000013;26000010;28000002"
+    },
+    {
+      "name": "Гоблинская бочка (эво) + Гоблин с дротиками (эво) + Шустрый шахтер",
+      "archetype": "Бейт",
+      "winrate": 62.1,
+      "meta_score": 44.0,
+      "wins": 18,
+      "losses": 11,
+      "draws": 0,
+      "games": 29,
+      "avg_elixir": 2.6,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Гоблин с дротиками",
+        "Шустрый шахтер",
+        "Гоблинская бочка",
+        "Бревно",
+        "Электрический дух",
+        "Скелеты",
+        "Стенобои",
+        "Адская башня"
+      ],
+      "card_names_en": [
+        "Dart Goblin",
+        "Mighty Miner",
+        "Goblin Barrel",
+        "The Log",
+        "Electro Spirit",
+        "Skeletons",
+        "Wall Breakers",
+        "Inferno Tower"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000040,
+        26000065,
+        28000004,
+        28000011,
+        26000084,
+        26000010,
+        26000058,
+        27000003
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        26000040,
+        28000004
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000040;26000065;28000004;28000011;26000084;26000010;26000058;27000003"
     },
     {
       "name": "Королевский гигант (эво) + Варварская бочка (герой) + Королевский призрак (эво)",
@@ -1265,6 +1573,16 @@
         "Void",
         "Skeletons",
         "Electro Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000024,
@@ -1316,6 +1634,16 @@
         "Mother Witch",
         "Rage"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000036,
         26000108,
@@ -1362,6 +1690,16 @@
         "Void",
         "Mother Witch",
         "Bomb Tower"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000056,
@@ -1411,6 +1749,16 @@
         "The Log",
         "Hog Rider"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000055,
         26000108,
@@ -1458,6 +1806,16 @@
         "Skeletons",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000000,
         26000059,
@@ -1474,6 +1832,66 @@
         26000072
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000000;26000059;26000072;27000000;26000038;26000030;26000010;28000011"
+    },
+    {
+      "name": "Королевский гигант (эво) + Варварская бочка (герой) + Королевский призрак (эво)",
+      "archetype": "Гигант",
+      "winrate": 53.1,
+      "meta_score": 43.25,
+      "wins": 52,
+      "losses": 46,
+      "draws": 0,
+      "games": 98,
+      "avg_elixir": 3.0,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Королевский гигант",
+        "Варварская бочка",
+        "Королевский призрак",
+        "Охотник",
+        "Огненный шар",
+        "Скелеты",
+        "Электрический дух",
+        "Рыбак"
+      ],
+      "card_names_en": [
+        "Royal Giant",
+        "Barbarian Barrel",
+        "Royal Ghost",
+        "Hunter",
+        "Fireball",
+        "Skeletons",
+        "Electro Spirit",
+        "Fisherman"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000024,
+        28000015,
+        26000050,
+        26000044,
+        28000000,
+        26000010,
+        26000084,
+        26000061
+      ],
+      "hero_card_ids": [
+        28000015
+      ],
+      "evolution_card_ids": [
+        26000024,
+        26000050
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000024;28000015;26000050;26000044;28000000;26000010;26000084;26000061"
     },
     {
       "name": "Всадница на баране + Мегарыцарь (эво) + Королева лучниц (эво)",
@@ -1505,6 +1923,16 @@
         "Bandit",
         "Rage",
         "Heal Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000051,
@@ -1554,6 +1982,16 @@
         "Barbarian Barrel",
         "Ram Rider"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000017,
         26000108,
@@ -1570,54 +2008,6 @@
         26000045
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000017;26000108;26000045;26000046;26000050;28000023;28000015;26000051"
-    },
-    {
-      "name": "Гоблинская бочка (эво) + Гоблин с дротиками (эво) + Шустрый шахтер",
-      "archetype": "Бейт",
-      "winrate": 60.0,
-      "meta_score": 42.32,
-      "wins": 18,
-      "losses": 12,
-      "draws": 0,
-      "games": 30,
-      "avg_elixir": 2.6,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Гоблин с дротиками",
-        "Шустрый шахтер",
-        "Гоблинская бочка",
-        "Бревно",
-        "Электрический дух",
-        "Скелеты",
-        "Стенобои",
-        "Адская башня"
-      ],
-      "card_names_en": [
-        "Dart Goblin",
-        "Mighty Miner",
-        "Goblin Barrel",
-        "The Log",
-        "Electro Spirit",
-        "Skeletons",
-        "Wall Breakers",
-        "Inferno Tower"
-      ],
-      "card_ids": [
-        26000040,
-        26000065,
-        28000004,
-        28000011,
-        26000084,
-        26000010,
-        26000058,
-        27000003
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        26000040,
-        28000004
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000040;26000065;28000004;28000011;26000084;26000010;26000058;27000003"
     },
     {
       "name": "Всадница на баране + П.Е.К.К.А. (эво) + Разряд (эво)",
@@ -1650,6 +2040,16 @@
         "Bandit",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000004,
         26000108,
@@ -1666,6 +2066,64 @@
         28000008
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000004;26000108;28000008;26000083;26000050;26000051;26000046;28000015"
+    },
+    {
+      "name": "Королевские кабаны + Королевские рекруты (эво) + Королева лучниц (эво)",
+      "archetype": "Свиньи",
+      "winrate": 49.3,
+      "meta_score": 41.39,
+      "wins": 73,
+      "losses": 75,
+      "draws": 0,
+      "games": 148,
+      "avg_elixir": 3.9,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Варварская бочка",
+        "Королевские рекруты",
+        "Королева лучниц",
+        "Королевские кабаны",
+        "Стрелы",
+        "Клетка с гоблином",
+        "Электрический дух",
+        "Мини-генераторы"
+      ],
+      "card_names_en": [
+        "Barbarian Barrel",
+        "Royal Recruits",
+        "Archer Queen",
+        "Royal Hogs",
+        "Arrows",
+        "Goblin Cage",
+        "Electro Spirit",
+        "Zappies"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        28000015,
+        26000047,
+        26000072,
+        26000059,
+        28000001,
+        27000012,
+        26000084,
+        26000052
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        26000047,
+        26000072
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000015;26000047;26000072;26000059;28000001;27000012;26000084;26000052"
     },
     {
       "name": "Рыцарь (эво) + Печь (эво) + Barbarian King",
@@ -1698,6 +2156,16 @@
         "Goblin Hut",
         "Lightning"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000000,
         26000108,
@@ -1714,54 +2182,6 @@
         27000010
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000000;26000108;27000010;28000015;26000083;26000107;27000001;28000007"
-    },
-    {
-      "name": "Арбалет + Тесла (эво) + Королева лучниц (эво)",
-      "archetype": "Осада",
-      "winrate": 53.1,
-      "meta_score": 41.07,
-      "wins": 34,
-      "losses": 30,
-      "draws": 0,
-      "games": 64,
-      "avg_elixir": 3.3,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Рыцарь",
-        "Тесла",
-        "Королева лучниц",
-        "Арбалет",
-        "Скелеты",
-        "Электрический дух",
-        "Огненный шар",
-        "Бревно"
-      ],
-      "card_names_en": [
-        "Knight",
-        "Tesla",
-        "Archer Queen",
-        "X-Bow",
-        "Skeletons",
-        "Electro Spirit",
-        "Fireball",
-        "The Log"
-      ],
-      "card_ids": [
-        26000000,
-        27000006,
-        26000072,
-        27000008,
-        26000010,
-        26000084,
-        28000000,
-        28000011
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        27000006,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000000;27000006;26000072;27000008;26000010;26000084;28000000;28000011"
     },
     {
       "name": "Арбалет + Ледяной колдун (герой) + Тесла (эво)",
@@ -1794,6 +2214,16 @@
         "X-Bow",
         "Rocket"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000006,
         26000023,
@@ -1812,202 +2242,6 @@
         26000000
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000006;26000023;26000000;28000011;26000010;28000012;27000008;28000003"
-    },
-    {
-      "name": "Шахтер + Berserker (герой) + Орда миньонов (эво)",
-      "archetype": "Контроль",
-      "winrate": 60.0,
-      "meta_score": 40.74,
-      "wins": 15,
-      "losses": 10,
-      "draws": 0,
-      "games": 25,
-      "avg_elixir": 3.1,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Орда миньонов",
-        "Berserker",
-        "Армия скелетов",
-        "Стенобои",
-        "Принцесса",
-        "Шахтер",
-        "Бревно",
-        "Адская башня"
-      ],
-      "card_names_en": [
-        "Minion Horde",
-        "Berserker",
-        "Skeleton Army",
-        "Wall Breakers",
-        "Princess",
-        "Miner",
-        "The Log",
-        "Inferno Tower"
-      ],
-      "card_ids": [
-        26000022,
-        26000102,
-        26000012,
-        26000058,
-        26000026,
-        26000032,
-        28000011,
-        27000003
-      ],
-      "hero_card_ids": [
-        26000102
-      ],
-      "evolution_card_ids": [
-        26000022,
-        26000012
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000022;26000102;26000012;26000058;26000026;26000032;28000011;27000003"
-    },
-    {
-      "name": "Арбалет + Тесла (эво) + Королева лучниц (эво)",
-      "archetype": "Осада",
-      "winrate": 59.3,
-      "meta_score": 40.73,
-      "wins": 16,
-      "losses": 11,
-      "draws": 0,
-      "games": 27,
-      "avg_elixir": 3.3,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Рыцарь",
-        "Тесла",
-        "Королева лучниц",
-        "Огненный дух",
-        "Скелеты",
-        "Огненный шар",
-        "Бревно",
-        "Арбалет"
-      ],
-      "card_names_en": [
-        "Knight",
-        "Tesla",
-        "Archer Queen",
-        "Fire Spirit",
-        "Skeletons",
-        "Fireball",
-        "The Log",
-        "X-Bow"
-      ],
-      "card_ids": [
-        26000000,
-        27000006,
-        26000072,
-        26000031,
-        26000010,
-        28000000,
-        28000011,
-        27000008
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        27000006,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000000;27000006;26000072;26000031;26000010;28000000;28000011;27000008"
-    },
-    {
-      "name": "Королевские кабаны + Королевские рекруты (эво) + Королева лучниц (эво)",
-      "archetype": "Свиньи",
-      "winrate": 48.3,
-      "meta_score": 40.37,
-      "wins": 71,
-      "losses": 76,
-      "draws": 0,
-      "games": 147,
-      "avg_elixir": 3.9,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Варварская бочка",
-        "Королевские рекруты",
-        "Королева лучниц",
-        "Королевские кабаны",
-        "Стрелы",
-        "Клетка с гоблином",
-        "Электрический дух",
-        "Мини-генераторы"
-      ],
-      "card_names_en": [
-        "Barbarian Barrel",
-        "Royal Recruits",
-        "Archer Queen",
-        "Royal Hogs",
-        "Arrows",
-        "Goblin Cage",
-        "Electro Spirit",
-        "Zappies"
-      ],
-      "card_ids": [
-        28000015,
-        26000047,
-        26000072,
-        26000059,
-        28000001,
-        27000012,
-        26000084,
-        26000052
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        26000047,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000015;26000047;26000072;26000059;28000001;27000012;26000084;26000052"
-    },
-    {
-      "name": "Королевский гигант (эво) + Варварская бочка (герой) + Королевский призрак (эво)",
-      "archetype": "Гигант",
-      "winrate": 50.6,
-      "meta_score": 39.72,
-      "wins": 39,
-      "losses": 38,
-      "draws": 0,
-      "games": 77,
-      "avg_elixir": 3.0,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Королевский гигант",
-        "Варварская бочка",
-        "Королевский призрак",
-        "Охотник",
-        "Огненный шар",
-        "Скелеты",
-        "Электрический дух",
-        "Рыбак"
-      ],
-      "card_names_en": [
-        "Royal Giant",
-        "Barbarian Barrel",
-        "Royal Ghost",
-        "Hunter",
-        "Fireball",
-        "Skeletons",
-        "Electro Spirit",
-        "Fisherman"
-      ],
-      "card_ids": [
-        26000024,
-        28000015,
-        26000050,
-        26000044,
-        28000000,
-        26000010,
-        26000084,
-        26000061
-      ],
-      "hero_card_ids": [
-        28000015
-      ],
-      "evolution_card_ids": [
-        26000024,
-        26000050
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000024;28000015;26000050;26000044;28000000;26000010;26000084;26000061"
     },
     {
       "name": "Бочка со скелетами (эво) + Варвары (эво) + Король скелетов",
@@ -2039,6 +2273,16 @@
         "Zappies",
         "Suspicious Bush",
         "Void"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000008,
@@ -2088,6 +2332,16 @@
         "Void",
         "Electro Spirit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000050,
         26000108,
@@ -2136,6 +2390,16 @@
         "Bomber",
         "Fireball"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000008,
         26000018,
@@ -2154,6 +2418,182 @@
         26000043
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000008;26000018;26000043;26000009;26000087;26000048;26000013;28000000"
+    },
+    {
+      "name": "Шахтер + Berserker (герой) + Орда миньонов (эво)",
+      "archetype": "Контроль",
+      "winrate": 57.7,
+      "meta_score": 38.95,
+      "wins": 15,
+      "losses": 11,
+      "draws": 0,
+      "games": 26,
+      "avg_elixir": 3.1,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Орда миньонов",
+        "Berserker",
+        "Армия скелетов",
+        "Стенобои",
+        "Принцесса",
+        "Шахтер",
+        "Бревно",
+        "Адская башня"
+      ],
+      "card_names_en": [
+        "Minion Horde",
+        "Berserker",
+        "Skeleton Army",
+        "Wall Breakers",
+        "Princess",
+        "Miner",
+        "The Log",
+        "Inferno Tower"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000022,
+        26000102,
+        26000012,
+        26000058,
+        26000026,
+        26000032,
+        28000011,
+        27000003
+      ],
+      "hero_card_ids": [
+        26000102
+      ],
+      "evolution_card_ids": [
+        26000022,
+        26000012
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000022;26000102;26000012;26000058;26000026;26000032;28000011;27000003"
+    },
+    {
+      "name": "Боевой таран (эво) + Разряд (эво) + Barbarian King",
+      "archetype": "Таран",
+      "winrate": 57.7,
+      "meta_score": 38.95,
+      "wins": 15,
+      "losses": 11,
+      "draws": 0,
+      "games": 26,
+      "avg_elixir": 4.0,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Разряд",
+        "Barbarian King",
+        "Боевой таран",
+        "Ведьмина бабушка",
+        "Королевский призрак",
+        "Goblin Demolisher",
+        "Бандитка",
+        "Ronin"
+      ],
+      "card_names_en": [
+        "Zap",
+        "Barbarian King",
+        "Battle Ram",
+        "Mother Witch",
+        "Royal Ghost",
+        "Goblin Demolisher",
+        "Bandit",
+        "Ronin"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        28000008,
+        26000108,
+        26000036,
+        26000083,
+        26000050,
+        26000095,
+        26000046,
+        26000106
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        28000008,
+        26000036
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000008;26000108;26000036;26000083;26000050;26000095;26000046;26000106"
+    },
+    {
+      "name": "Арбалет + Тесла (эво) + Королева лучниц (эво)",
+      "archetype": "Осада",
+      "winrate": 50.8,
+      "meta_score": 38.92,
+      "wins": 33,
+      "losses": 32,
+      "draws": 0,
+      "games": 65,
+      "avg_elixir": 3.3,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Рыцарь",
+        "Тесла",
+        "Королева лучниц",
+        "Арбалет",
+        "Скелеты",
+        "Электрический дух",
+        "Огненный шар",
+        "Бревно"
+      ],
+      "card_names_en": [
+        "Knight",
+        "Tesla",
+        "Archer Queen",
+        "X-Bow",
+        "Skeletons",
+        "Electro Spirit",
+        "Fireball",
+        "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000000,
+        27000006,
+        26000072,
+        27000008,
+        26000010,
+        26000084,
+        28000000,
+        28000011
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        27000006,
+        26000072
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000000;27000006;26000072;27000008;26000010;26000084;28000000;28000011"
     },
     {
       "name": "Гоблин-гигант (эво) + П.Е.К.К.А. (эво) + Barbarian King",
@@ -2185,6 +2625,16 @@
         "Vines",
         "Rage",
         "Fisherman"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000060,
@@ -2234,6 +2684,16 @@
         "Zap",
         "Fireball"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000026,
         26000011,
@@ -2252,56 +2712,6 @@
         26000007
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000026;26000011;26000007;26000021;28000015;27000006;28000008;28000000"
-    },
-    {
-      "name": "Кладбище + Вышибала (герой) + Гигантский снежок (эво)",
-      "archetype": "Кладбище",
-      "winrate": 61.1,
-      "meta_score": 38.62,
-      "wins": 11,
-      "losses": 7,
-      "draws": 0,
-      "games": 18,
-      "avg_elixir": 3.9,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Гигантский снежок",
-        "Вышибала",
-        "Мушкетер",
-        "Гигант",
-        "Миньоны",
-        "Мини-П.Е.К.К.А.",
-        "Кладбище",
-        "Стрелы"
-      ],
-      "card_names_en": [
-        "Giant Snowball",
-        "Bowler",
-        "Musketeer",
-        "Giant",
-        "Minions",
-        "Mini P.E.K.K.A",
-        "Graveyard",
-        "Arrows"
-      ],
-      "card_ids": [
-        28000017,
-        26000034,
-        26000014,
-        26000003,
-        26000005,
-        26000018,
-        28000010,
-        28000001
-      ],
-      "hero_card_ids": [
-        26000034
-      ],
-      "evolution_card_ids": [
-        28000017,
-        26000014
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000017;26000034;26000014;26000003;26000005;26000018;28000010;28000001"
     },
     {
       "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Армия скелетов (эво)",
@@ -2333,6 +2743,16 @@
         "Ice Spirit",
         "Dart Goblin",
         "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000004,
@@ -2384,6 +2804,16 @@
         "The Log",
         "Void"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000012,
         26000102,
@@ -2434,6 +2864,16 @@
         "Ice Spirit",
         "Ice Golem"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000010,
@@ -2452,100 +2892,120 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000010;26000072;26000021;28000000;28000011;26000030;26000038"
     },
     {
-      "name": "Рыцарь (эво) + Королева лучниц (эво) + Электрический дух",
-      "archetype": "Другие",
+      "name": "Арбалет + Тесла (эво) + Королева лучниц (эво)",
+      "archetype": "Осада",
       "winrate": 55.6,
       "meta_score": 37.31,
       "wins": 15,
       "losses": 12,
       "draws": 0,
       "games": 27,
-      "avg_elixir": 3.1,
+      "avg_elixir": 3.3,
       "source": "Рейтинговые бои",
       "cards": [
-        "Электрический дух",
         "Рыцарь",
+        "Тесла",
         "Королева лучниц",
-        "Башня-бомбежка",
-        "Void",
+        "Огненный дух",
         "Скелеты",
-        "Minion Giant",
+        "Огненный шар",
+        "Бревно",
+        "Арбалет"
+      ],
+      "card_names_en": [
+        "Knight",
+        "Tesla",
+        "Archer Queen",
+        "Fire Spirit",
+        "Skeletons",
+        "Fireball",
+        "The Log",
+        "X-Bow"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000000,
+        27000006,
+        26000072,
+        26000031,
+        26000010,
+        28000000,
+        28000011,
+        27000008
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        27000006,
+        26000072
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000000;27000006;26000072;26000031;26000010;28000000;28000011;27000008"
+    },
+    {
+      "name": "Всадница на баране + Колдун (эво) + Разряд (эво)",
+      "archetype": "Таран",
+      "winrate": 51.2,
+      "meta_score": 36.75,
+      "wins": 22,
+      "losses": 21,
+      "draws": 0,
+      "games": 43,
+      "avg_elixir": 4.0,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Колдун",
+        "Barbarian King",
+        "Разряд",
+        "Королевский призрак",
+        "Void",
+        "Всадница на баране",
+        "Бандитка",
         "Варварская бочка"
       ],
       "card_names_en": [
-        "Electro Spirit",
-        "Knight",
-        "Archer Queen",
-        "Bomb Tower",
+        "Wizard",
+        "Barbarian King",
+        "Zap",
+        "Royal Ghost",
         "Void",
-        "Skeletons",
-        "Minion Giant",
+        "Ram Rider",
+        "Bandit",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
-        26000084,
-        26000000,
-        26000072,
-        27000004,
+        26000017,
+        26000108,
+        28000008,
+        26000050,
         28000023,
-        26000010,
-        26000107,
+        26000051,
+        26000046,
         28000015
       ],
       "hero_card_ids": [],
       "evolution_card_ids": [
-        26000000,
-        26000072
+        26000017,
+        28000008
       ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000084;26000000;26000072;27000004;28000023;26000010;26000107;28000015"
-    },
-    {
-      "name": "Боевой таран (эво) + Разряд (эво) + Barbarian King",
-      "archetype": "Таран",
-      "winrate": 55.6,
-      "meta_score": 37.31,
-      "wins": 15,
-      "losses": 12,
-      "draws": 0,
-      "games": 27,
-      "avg_elixir": 4.0,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Разряд",
-        "Barbarian King",
-        "Боевой таран",
-        "Ведьмина бабушка",
-        "Королевский призрак",
-        "Goblin Demolisher",
-        "Бандитка",
-        "Ronin"
-      ],
-      "card_names_en": [
-        "Zap",
-        "Barbarian King",
-        "Battle Ram",
-        "Mother Witch",
-        "Royal Ghost",
-        "Goblin Demolisher",
-        "Bandit",
-        "Ronin"
-      ],
-      "card_ids": [
-        28000008,
-        26000108,
-        26000036,
-        26000083,
-        26000050,
-        26000095,
-        26000046,
-        26000106
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        28000008,
-        26000036
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000008;26000108;26000036;26000083;26000050;26000095;26000046;26000106"
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000017;26000108;28000008;26000050;28000023;26000051;26000046;28000015"
     },
     {
       "name": "Пушка (эво) + Скелеты (эво) + Little Prince",
@@ -2577,6 +3037,16 @@
         "Fire Spirit",
         "Void",
         "Barbarian Barrel"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000000,
@@ -2626,6 +3096,16 @@
         "Bomb Tower",
         "Lava Hound"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000008,
         26000039,
@@ -2646,52 +3126,64 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000008;26000039;28000008;26000107;26000080;28000023;27000004;26000029"
     },
     {
-      "name": "Всадница на баране + Колдун (эво) + Разряд (эво)",
-      "archetype": "Таран",
-      "winrate": 50.0,
-      "meta_score": 35.83,
-      "wins": 22,
-      "losses": 22,
+      "name": "Кладбище + Вышибала (герой) + Гигантский снежок (эво)",
+      "archetype": "Кладбище",
+      "winrate": 58.8,
+      "meta_score": 36.01,
+      "wins": 10,
+      "losses": 7,
       "draws": 0,
-      "games": 44,
-      "avg_elixir": 4.0,
+      "games": 17,
+      "avg_elixir": 3.9,
       "source": "Рейтинговые бои",
       "cards": [
-        "Колдун",
-        "Barbarian King",
-        "Разряд",
-        "Королевский призрак",
-        "Void",
-        "Всадница на баране",
-        "Бандитка",
-        "Варварская бочка"
+        "Гигантский снежок",
+        "Вышибала",
+        "Мушкетер",
+        "Гигант",
+        "Миньоны",
+        "Мини-П.Е.К.К.А.",
+        "Кладбище",
+        "Стрелы"
       ],
       "card_names_en": [
-        "Wizard",
-        "Barbarian King",
-        "Zap",
-        "Royal Ghost",
-        "Void",
-        "Ram Rider",
-        "Bandit",
-        "Barbarian Barrel"
+        "Giant Snowball",
+        "Bowler",
+        "Musketeer",
+        "Giant",
+        "Minions",
+        "Mini P.E.K.K.A",
+        "Graveyard",
+        "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
-        26000017,
-        26000108,
-        28000008,
-        26000050,
-        28000023,
-        26000051,
-        26000046,
-        28000015
+        28000017,
+        26000034,
+        26000014,
+        26000003,
+        26000005,
+        26000018,
+        28000010,
+        28000001
       ],
-      "hero_card_ids": [],
+      "hero_card_ids": [
+        26000034
+      ],
       "evolution_card_ids": [
-        26000017,
-        28000008
+        28000017,
+        26000014
       ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000017;26000108;28000008;26000050;28000023;26000051;26000046;28000015"
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000017;26000034;26000014;26000003;26000005;26000018;28000010;28000001"
     },
     {
       "name": "Арбалет + Рыцарь (герой) + Лучницы (эво)",
@@ -2723,6 +3215,16 @@
         "Electro Spirit",
         "The Log",
         "Skeletons"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000001,
@@ -2774,6 +3276,16 @@
         "Giant Skeleton",
         "Rage"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000036,
         26000034,
@@ -2824,6 +3336,16 @@
         "Zap",
         "Heal Spirit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000050,
         26000042,
@@ -2873,6 +3395,16 @@
         "Berserker",
         "Ram Rider"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000017,
         26000093,
@@ -2920,6 +3452,16 @@
         "Fireball",
         "Minions",
         "Dart Goblin"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000085,
@@ -2969,6 +3511,16 @@
         "Fire Spirit",
         "Minion Giant"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000010,
         26000093,
@@ -3016,6 +3568,16 @@
         "Bomb Tower",
         "Earthquake",
         "Void"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000013,
@@ -3067,6 +3629,16 @@
         "Skeletons",
         "Bomb Tower"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000014,
         28000015,
@@ -3117,6 +3689,16 @@
         "Ronin",
         "Lava Hound"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000015,
         26000039,
@@ -3135,54 +3717,6 @@
         28000008
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000015;26000039;28000008;26000006;28000000;27000009;26000106;26000029"
-    },
-    {
-      "name": "Электрогигант (эво) + Королева лучниц (эво) + Вышибала",
-      "archetype": "Другие",
-      "winrate": 100.0,
-      "meta_score": 34.24,
-      "wins": 2,
-      "losses": 0,
-      "draws": 0,
-      "games": 2,
-      "avg_elixir": 4.1,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Вышибала",
-        "Электрогигант",
-        "Королева лучниц",
-        "Скелеты",
-        "Молния",
-        "Хижина гоблинов",
-        "Торнадо",
-        "Варварская бочка"
-      ],
-      "card_names_en": [
-        "Bowler",
-        "Electro Giant",
-        "Archer Queen",
-        "Skeletons",
-        "Lightning",
-        "Goblin Hut",
-        "Tornado",
-        "Barbarian Barrel"
-      ],
-      "card_ids": [
-        26000034,
-        26000085,
-        26000072,
-        26000010,
-        28000007,
-        27000001,
-        28000012,
-        28000015
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        26000085,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000034;26000085;26000072;26000010;28000007;27000001;28000012;28000015"
     },
     {
       "name": "Адская гончая + Шар (герой) + Пламенный дракон (эво)",
@@ -3214,6 +3748,16 @@
         "Bomber",
         "Arrows",
         "Minions"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000037,
@@ -3265,6 +3809,16 @@
         "Bandit",
         "Mother Witch"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000050,
         26000108,
@@ -3313,6 +3867,16 @@
         "Zappies",
         "Barbarians"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000056,
         26000069,
@@ -3360,6 +3924,16 @@
         "Bandit",
         "Barbarian Barrel",
         "P.E.K.K.A"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000015,
@@ -3411,6 +3985,16 @@
         "Tombstone",
         "Lava Hound"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000015,
         26000039,
@@ -3461,6 +4045,16 @@
         "Void",
         "Goblin Hut"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000017,
         26000027,
@@ -3479,56 +4073,6 @@
         27000013
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000017;26000027;27000013;27000010;26000031;26000010;28000023;27000001"
-    },
-    {
-      "name": "Адская гончая + Мегаминьон (герой) + Дракончик (эво)",
-      "archetype": "Лавалун",
-      "winrate": 44.8,
-      "meta_score": 32.75,
-      "wins": 26,
-      "losses": 32,
-      "draws": 0,
-      "games": 58,
-      "avg_elixir": 4.1,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Дракончик",
-        "Мегаминьон",
-        "Разряд",
-        "Minion Giant",
-        "Варвары",
-        "Void",
-        "Надгробие",
-        "Адская гончая"
-      ],
-      "card_names_en": [
-        "Baby Dragon",
-        "Mega Minion",
-        "Zap",
-        "Minion Giant",
-        "Barbarians",
-        "Void",
-        "Tombstone",
-        "Lava Hound"
-      ],
-      "card_ids": [
-        26000015,
-        26000039,
-        28000008,
-        26000107,
-        26000008,
-        28000023,
-        27000009,
-        26000029
-      ],
-      "hero_card_ids": [
-        26000039
-      ],
-      "evolution_card_ids": [
-        26000015,
-        28000008
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000015;26000039;28000008;26000107;26000008;28000023;27000009;26000029"
     },
     {
       "name": "Электрогигант (эво) + Королева лучниц (эво) + Вышибала",
@@ -3561,6 +4105,16 @@
         "Barbarian Barrel",
         "Goblin Hut"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000034,
         26000085,
@@ -3579,52 +4133,123 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000034;26000085;26000072;28000012;28000007;26000015;28000015;27000001"
     },
     {
-      "name": "Королевский гигант (эво) + Охотник (эво) + Монах",
-      "archetype": "Гигант",
-      "winrate": 48.3,
-      "meta_score": 31.39,
-      "wins": 14,
-      "losses": 15,
+      "name": "Адская гончая + Мегаминьон (герой) + Дракончик (эво)",
+      "archetype": "Лавалун",
+      "winrate": 43.3,
+      "meta_score": 31.57,
+      "wins": 26,
+      "losses": 34,
       "draws": 0,
-      "games": 29,
-      "avg_elixir": 3.3,
+      "games": 60,
+      "avg_elixir": 4.1,
       "source": "Рейтинговые бои",
       "cards": [
-        "Королевский гигант",
-        "Монах",
-        "Охотник",
-        "Варварская бочка",
-        "Рыбак",
-        "Огненный шар",
-        "Скелеты",
-        "Электрический дух"
+        "Дракончик",
+        "Мегаминьон",
+        "Разряд",
+        "Minion Giant",
+        "Варвары",
+        "Void",
+        "Надгробие",
+        "Адская гончая"
       ],
       "card_names_en": [
-        "Royal Giant",
-        "Monk",
-        "Hunter",
-        "Barbarian Barrel",
-        "Fisherman",
-        "Fireball",
-        "Skeletons",
-        "Electro Spirit"
+        "Baby Dragon",
+        "Mega Minion",
+        "Zap",
+        "Minion Giant",
+        "Barbarians",
+        "Void",
+        "Tombstone",
+        "Lava Hound"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
-        26000024,
-        26000077,
-        26000044,
-        28000015,
-        26000061,
-        28000000,
-        26000010,
-        26000084
+        26000015,
+        26000039,
+        28000008,
+        26000107,
+        26000008,
+        28000023,
+        27000009,
+        26000029
       ],
-      "hero_card_ids": [],
+      "hero_card_ids": [
+        26000039
+      ],
       "evolution_card_ids": [
-        26000024,
-        26000044
+        26000015,
+        28000008
       ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000024;26000077;26000044;28000015;26000061;28000000;26000010;26000084"
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000015;26000039;28000008;26000107;26000008;28000023;27000009;26000029"
+    },
+    {
+      "name": "Всадница на баране + Громовержец (герой) + П.Е.К.К.А. (эво)",
+      "archetype": "Таран",
+      "winrate": 52.9,
+      "meta_score": 30.96,
+      "wins": 9,
+      "losses": 8,
+      "draws": 0,
+      "games": 17,
+      "avg_elixir": 4.5,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "П.Е.К.К.А.",
+        "Громовержец",
+        "Barbarian King",
+        "Бандитка",
+        "Ведьмина бабушка",
+        "Ярость",
+        "Goblin Demolisher",
+        "Всадница на баране"
+      ],
+      "card_names_en": [
+        "P.E.K.K.A",
+        "Electro Wizard",
+        "Barbarian King",
+        "Bandit",
+        "Mother Witch",
+        "Rage",
+        "Goblin Demolisher",
+        "Ram Rider"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000004,
+        26000042,
+        26000108,
+        26000046,
+        26000083,
+        28000002,
+        26000095,
+        26000051
+      ],
+      "hero_card_ids": [
+        26000042
+      ],
+      "evolution_card_ids": [
+        26000004
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000004;26000042;26000108;26000046;26000083;28000002;26000095;26000051"
     },
     {
       "name": "Боевой таран (эво) + Громовержец (герой) + Королевский призрак (эво)",
@@ -3656,6 +4281,16 @@
         "Void",
         "Bandit",
         "Zap"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000036,
@@ -3707,6 +4342,16 @@
         "Minion Giant",
         "Lightning"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000015,
         27000009,
@@ -3757,6 +4402,16 @@
         "The Log",
         "Hog Rider"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000055,
         26000108,
@@ -3803,6 +4458,16 @@
         "Bomb Tower",
         "Fire Spirit",
         "Skeletons"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000013,
@@ -3854,6 +4519,16 @@
         "Zappies",
         "Arrows"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000036,
         26000034,
@@ -3904,6 +4579,16 @@
         "Barbarians",
         "Goblin Demolisher"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000055,
         26000107,
@@ -3920,6 +4605,64 @@
         27000013
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000055;26000107;27000013;26000013;28000023;28000017;26000008;26000095"
+    },
+    {
+      "name": "Королевский гигант (эво) + Охотник (эво) + Монах",
+      "archetype": "Гигант",
+      "winrate": 46.4,
+      "meta_score": 29.53,
+      "wins": 13,
+      "losses": 15,
+      "draws": 0,
+      "games": 28,
+      "avg_elixir": 3.3,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Королевский гигант",
+        "Монах",
+        "Охотник",
+        "Варварская бочка",
+        "Рыбак",
+        "Огненный шар",
+        "Скелеты",
+        "Электрический дух"
+      ],
+      "card_names_en": [
+        "Royal Giant",
+        "Monk",
+        "Hunter",
+        "Barbarian Barrel",
+        "Fisherman",
+        "Fireball",
+        "Skeletons",
+        "Electro Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000024,
+        26000077,
+        26000044,
+        28000015,
+        26000061,
+        28000000,
+        26000010,
+        26000084
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        26000024,
+        26000044
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000024;26000077;26000044;28000015;26000061;28000000;26000010;26000084"
     },
     {
       "name": "Королевские кабаны (эво) + Королева лучниц (эво) + Скелеты",
@@ -3952,6 +4695,16 @@
         "The Log",
         "Electro Spirit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000010,
         26000059,
@@ -3968,55 +4721,6 @@
         26000072
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000010;26000059;26000072;28000014;28000018;27000000;28000011;26000084"
-    },
-    {
-      "name": "Всадница на баране + Громовержец (герой) + П.Е.К.К.А. (эво)",
-      "archetype": "Таран",
-      "winrate": 50.0,
-      "meta_score": 29.03,
-      "wins": 9,
-      "losses": 9,
-      "draws": 0,
-      "games": 18,
-      "avg_elixir": 4.5,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "П.Е.К.К.А.",
-        "Громовержец",
-        "Barbarian King",
-        "Бандитка",
-        "Ведьмина бабушка",
-        "Ярость",
-        "Goblin Demolisher",
-        "Всадница на баране"
-      ],
-      "card_names_en": [
-        "P.E.K.K.A",
-        "Electro Wizard",
-        "Barbarian King",
-        "Bandit",
-        "Mother Witch",
-        "Rage",
-        "Goblin Demolisher",
-        "Ram Rider"
-      ],
-      "card_ids": [
-        26000004,
-        26000042,
-        26000108,
-        26000046,
-        26000083,
-        28000002,
-        26000095,
-        26000051
-      ],
-      "hero_card_ids": [
-        26000042
-      ],
-      "evolution_card_ids": [
-        26000004
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000004;26000042;26000108;26000046;26000083;28000002;26000095;26000051"
     },
     {
       "name": "Королевские кабаны (эво) + Королева лучниц (эво) + Пушка",
@@ -4049,6 +4753,16 @@
         "The Log",
         "Royal Delivery"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000059,
@@ -4067,52 +4781,64 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000059;26000072;26000010;28000014;26000038;28000011;28000018"
     },
     {
-      "name": "Бочка со скелетами (эво) + Армия скелетов (эво) + Король скелетов",
+      "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Армия скелетов (эво)",
       "archetype": "Бейт",
-      "winrate": 37.9,
-      "meta_score": 26.56,
-      "wins": 22,
-      "losses": 36,
+      "winrate": 54.5,
+      "meta_score": 28.01,
+      "wins": 6,
+      "losses": 5,
       "draws": 0,
-      "games": 58,
-      "avg_elixir": 3.6,
+      "games": 11,
+      "avg_elixir": 3.0,
       "source": "Рейтинговые бои",
       "cards": [
+        "Гоблинская бочка",
+        "Рыцарь",
         "Армия скелетов",
-        "Король скелетов",
-        "Бочка со скелетами",
-        "Goblin Demolisher",
-        "Ведьмина бабушка",
-        "Мини-генераторы",
-        "Suspicious Bush",
-        "Void"
+        "Огненный шар",
+        "Принцесса",
+        "Ледяной дух",
+        "Бревно",
+        "Адская башня"
       ],
       "card_names_en": [
+        "Goblin Barrel",
+        "Knight",
         "Skeleton Army",
-        "Skeleton King",
-        "Skeleton Barrel",
-        "Goblin Demolisher",
-        "Mother Witch",
-        "Zappies",
-        "Suspicious Bush",
-        "Void"
+        "Fireball",
+        "Princess",
+        "Ice Spirit",
+        "The Log",
+        "Inferno Tower"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
+        28000004,
+        26000000,
         26000012,
-        26000069,
-        26000056,
-        26000095,
-        26000083,
-        26000052,
-        26000097,
-        28000023
+        28000000,
+        26000026,
+        26000030,
+        28000011,
+        27000003
       ],
-      "hero_card_ids": [],
+      "hero_card_ids": [
+        26000000
+      ],
       "evolution_card_ids": [
-        26000012,
-        26000056
+        28000004,
+        26000012
       ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000012;26000069;26000056;26000095;26000083;26000052;26000097;28000023"
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000004;26000000;26000012;28000000;26000026;26000030;28000011;27000003"
     },
     {
       "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Армия скелетов (эво)",
@@ -4144,6 +4870,16 @@
         "Ice Spirit",
         "Princess",
         "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000004,
@@ -4195,6 +4931,16 @@
         "Royal Ghost",
         "Bandit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000036,
         26000108,
@@ -4213,54 +4959,120 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000036;26000108;28000008;26000044;26000083;26000106;26000050;26000046"
     },
     {
-      "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Армия скелетов (эво)",
+      "name": "Бочка со скелетами (эво) + Армия скелетов (эво) + Король скелетов",
       "archetype": "Бейт",
-      "winrate": 50.0,
-      "meta_score": 25.38,
-      "wins": 6,
-      "losses": 6,
+      "winrate": 36.8,
+      "meta_score": 25.52,
+      "wins": 21,
+      "losses": 36,
       "draws": 0,
-      "games": 12,
-      "avg_elixir": 3.0,
+      "games": 57,
+      "avg_elixir": 3.6,
       "source": "Рейтинговые бои",
       "cards": [
-        "Гоблинская бочка",
-        "Рыцарь",
         "Армия скелетов",
-        "Огненный шар",
-        "Принцесса",
-        "Ледяной дух",
-        "Бревно",
-        "Адская башня"
+        "Король скелетов",
+        "Бочка со скелетами",
+        "Goblin Demolisher",
+        "Ведьмина бабушка",
+        "Мини-генераторы",
+        "Suspicious Bush",
+        "Void"
       ],
       "card_names_en": [
-        "Goblin Barrel",
-        "Knight",
         "Skeleton Army",
-        "Fireball",
-        "Princess",
-        "Ice Spirit",
-        "The Log",
-        "Inferno Tower"
+        "Skeleton King",
+        "Skeleton Barrel",
+        "Goblin Demolisher",
+        "Mother Witch",
+        "Zappies",
+        "Suspicious Bush",
+        "Void"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
-        28000004,
-        26000000,
         26000012,
-        28000000,
-        26000026,
-        26000030,
-        28000011,
-        27000003
+        26000069,
+        26000056,
+        26000095,
+        26000083,
+        26000052,
+        26000097,
+        28000023
       ],
-      "hero_card_ids": [
-        26000000
-      ],
+      "hero_card_ids": [],
       "evolution_card_ids": [
-        28000004,
-        26000012
+        26000012,
+        26000056
       ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000004;26000000;26000012;28000000;26000026;26000030;28000011;27000003"
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000012;26000069;26000056;26000095;26000083;26000052;26000097;28000023"
+    },
+    {
+      "name": "Арбалет + Тесла (эво) + Королева лучниц (эво)",
+      "archetype": "Осада",
+      "winrate": 57.1,
+      "meta_score": 25.05,
+      "wins": 4,
+      "losses": 3,
+      "draws": 0,
+      "games": 7,
+      "avg_elixir": 3.1,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Ледяной голем",
+        "Тесла",
+        "Королева лучниц",
+        "Арбалет",
+        "Скелеты",
+        "Огненный дух",
+        "Огненный шар",
+        "Бревно"
+      ],
+      "card_names_en": [
+        "Ice Golem",
+        "Tesla",
+        "Archer Queen",
+        "X-Bow",
+        "Skeletons",
+        "Fire Spirit",
+        "Fireball",
+        "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000038,
+        27000006,
+        26000072,
+        27000008,
+        26000010,
+        26000031,
+        28000000,
+        28000011
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        27000006,
+        26000072
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000038;27000006;26000072;27000008;26000010;26000031;28000000;28000011"
     },
     {
       "name": "Гоблин-гигант (эво) + П.Е.К.К.А. (эво) + Barbarian King",
@@ -4292,6 +5104,16 @@
         "Vines",
         "Rage",
         "Fisherman"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000060,
@@ -4340,6 +5162,16 @@
         "Night Witch",
         "Bomber",
         "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000008,
@@ -4391,6 +5223,16 @@
         "Mother Witch",
         "Suspicious Bush"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000056,
         26000069,
@@ -4439,6 +5281,16 @@
         "Bomber",
         "Zap"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000004,
         26000108,
@@ -4457,62 +5309,14 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000004;26000108;26000003;26000083;26000061;26000005;26000013;28000008"
     },
     {
-      "name": "Королевские кабаны (эво) + Королева лучниц (эво) + Пушка",
-      "archetype": "Свиньи",
-      "winrate": 60.0,
-      "meta_score": 23.07,
-      "wins": 3,
-      "losses": 2,
-      "draws": 0,
-      "games": 5,
-      "avg_elixir": 2.9,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Пушка",
-        "Королевские кабаны",
-        "Королева лучниц",
-        "Огненный дух",
-        "Землетрясение",
-        "Королевская почта",
-        "Бревно",
-        "Скелеты"
-      ],
-      "card_names_en": [
-        "Cannon",
-        "Royal Hogs",
-        "Archer Queen",
-        "Fire Spirit",
-        "Earthquake",
-        "Royal Delivery",
-        "The Log",
-        "Skeletons"
-      ],
-      "card_ids": [
-        27000000,
-        26000059,
-        26000072,
-        26000031,
-        28000014,
-        28000018,
-        28000011,
-        26000010
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        26000059,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000059;26000072;26000031;28000014;28000018;28000011;26000010"
-    },
-    {
       "name": "Всадница на баране + Мегарыцарь (эво) + Королева лучниц (эво)",
       "archetype": "Таран",
-      "winrate": 35.9,
-      "meta_score": 22.74,
+      "winrate": 35.0,
+      "meta_score": 22.13,
       "wins": 14,
-      "losses": 25,
+      "losses": 26,
       "draws": 0,
-      "games": 39,
+      "games": 40,
       "avg_elixir": 3.9,
       "source": "Рейтинговые бои",
       "cards": [
@@ -4534,6 +5338,16 @@
         "Bandit",
         "Void",
         "Rage"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000051,
@@ -4583,6 +5397,16 @@
         "Zap",
         "Fireball"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000024,
         26000018,
@@ -4601,54 +5425,6 @@
         26000007
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000024;26000018;26000007;26000011;27000006;26000026;28000008;28000000"
-    },
-    {
-      "name": "Арбалет + Тесла (эво) + Королева лучниц (эво)",
-      "archetype": "Осада",
-      "winrate": 50.0,
-      "meta_score": 21.52,
-      "wins": 4,
-      "losses": 4,
-      "draws": 0,
-      "games": 8,
-      "avg_elixir": 3.1,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Ледяной голем",
-        "Тесла",
-        "Королева лучниц",
-        "Арбалет",
-        "Скелеты",
-        "Огненный дух",
-        "Огненный шар",
-        "Бревно"
-      ],
-      "card_names_en": [
-        "Ice Golem",
-        "Tesla",
-        "Archer Queen",
-        "X-Bow",
-        "Skeletons",
-        "Fire Spirit",
-        "Fireball",
-        "The Log"
-      ],
-      "card_ids": [
-        26000038,
-        27000006,
-        26000072,
-        27000008,
-        26000010,
-        26000031,
-        28000000,
-        28000011
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        27000006,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000038;27000006;26000072;27000008;26000010;26000031;28000000;28000011"
     },
     {
       "name": "Гоблинская бочка (эво) + Валькирия (герой) + Стенобои (эво)",
@@ -4680,6 +5456,16 @@
         "Dart Goblin",
         "Princess",
         "Cannon"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000004,
@@ -4731,6 +5517,16 @@
         "Skeletons",
         "Ice Spirit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000011,
         26000059,
@@ -4779,6 +5575,16 @@
         "Rocket",
         "Inferno Tower"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000004,
         26000000,
@@ -4797,56 +5603,6 @@
         26000026
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000004;26000000;26000026;28000011;26000030;26000041;28000003;27000003"
-    },
-    {
-      "name": "Кладбище + Вышибала (герой) + Ведьма (эво)",
-      "archetype": "Кладбище",
-      "winrate": 66.7,
-      "meta_score": 20.77,
-      "wins": 2,
-      "losses": 1,
-      "draws": 0,
-      "games": 3,
-      "avg_elixir": 4.0,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Ведьма",
-        "Вышибала",
-        "Гигантский снежок",
-        "Кладбище",
-        "Гигант",
-        "Мини-П.Е.К.К.А.",
-        "Миньоны",
-        "Стрелы"
-      ],
-      "card_names_en": [
-        "Witch",
-        "Bowler",
-        "Giant Snowball",
-        "Graveyard",
-        "Giant",
-        "Mini P.E.K.K.A",
-        "Minions",
-        "Arrows"
-      ],
-      "card_ids": [
-        26000007,
-        26000034,
-        28000017,
-        28000010,
-        26000003,
-        26000018,
-        26000005,
-        28000001
-      ],
-      "hero_card_ids": [
-        26000034
-      ],
-      "evolution_card_ids": [
-        26000007,
-        28000017
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000007;26000034;28000017;28000010;26000003;26000018;26000005;28000001"
     },
     {
       "name": "Всадница на баране + Колдун (эво) + Дровосек (эво)",
@@ -4878,6 +5634,16 @@
         "Royal Ghost",
         "Giant Snowball",
         "Heal Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000017,
@@ -4927,6 +5693,16 @@
         "Zap",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000001,
         26000072,
@@ -4974,6 +5750,16 @@
         "Elixir Collector",
         "Elite Barbarians",
         "Rage"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000000,
@@ -5023,6 +5809,16 @@
         "Bomber",
         "Rage"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000000,
         26000077,
@@ -5071,6 +5867,16 @@
         "Earthquake",
         "Royal Giant"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000000,
         26000077,
@@ -5118,6 +5924,16 @@
         "Giant",
         "Guards",
         "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000001,
@@ -5169,6 +5985,16 @@
         "Void",
         "Skeletons"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000001,
         26000108,
@@ -5216,6 +6042,16 @@
         "Zap",
         "Bandit",
         "Fireball"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000004,
@@ -5267,6 +6103,16 @@
         "Golem",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000007,
         26000069,
@@ -5315,6 +6161,16 @@
         "The Log",
         "Wall Breakers"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000008,
         26000010,
@@ -5362,6 +6218,16 @@
         "Void",
         "The Log",
         "Bomb Tower"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000008,
@@ -5413,6 +6279,16 @@
         "Cannon Cart",
         "Mother Witch"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000008,
         27000002,
@@ -5461,6 +6337,16 @@
         "Miner",
         "Minion Giant"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000010,
         26000000,
@@ -5508,6 +6394,16 @@
         "Freeze",
         "Balloon",
         "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000010,
@@ -5559,6 +6455,16 @@
         "Hog Rider",
         "Lightning"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000011,
         26000025,
@@ -5606,6 +6512,16 @@
         "Zap",
         "Lava Hound",
         "Minion Giant"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000011,
@@ -5657,6 +6573,16 @@
         "Rage",
         "Void"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000012,
         26000069,
@@ -5704,6 +6630,16 @@
         "Lava Hound",
         "Void",
         "Barbarian Barrel"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000013,
@@ -5755,6 +6691,16 @@
         "Inferno Tower",
         "Ice Spirit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000026,
         26000000,
@@ -5773,6 +6719,64 @@
         26000040
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000026;26000000;26000040;28000003;28000004;26000041;27000003;26000030"
+    },
+    {
+      "name": "Электрогигант (эво) + Королева лучниц (эво) + Вышибала",
+      "archetype": "Другие",
+      "winrate": 100.0,
+      "meta_score": 20.65,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0,
+      "games": 1,
+      "avg_elixir": 4.1,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Вышибала",
+        "Электрогигант",
+        "Королева лучниц",
+        "Скелеты",
+        "Молния",
+        "Хижина гоблинов",
+        "Торнадо",
+        "Варварская бочка"
+      ],
+      "card_names_en": [
+        "Bowler",
+        "Electro Giant",
+        "Archer Queen",
+        "Skeletons",
+        "Lightning",
+        "Goblin Hut",
+        "Tornado",
+        "Barbarian Barrel"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000034,
+        26000085,
+        26000072,
+        26000010,
+        28000007,
+        27000001,
+        28000012,
+        28000015
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        26000085,
+        26000072
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000034;26000085;26000072;26000010;28000007;27000001;28000012;28000015"
     },
     {
       "name": "Всадница на баране + Дровосек (эво) + Barbarian King",
@@ -5804,6 +6808,16 @@
         "Heal Spirit",
         "Rage",
         "Archers"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000035,
@@ -5851,6 +6865,16 @@
         "Fireball",
         "Tombstone",
         "Lava Hound"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000037,
@@ -5902,6 +6926,16 @@
         "Giant Snowball",
         "Lava Hound"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000037,
         26000039,
@@ -5951,6 +6985,16 @@
         "Fireball",
         "Tombstone",
         "Lava Hound"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000037,
@@ -6002,6 +7046,16 @@
         "Fireball",
         "Skeletons"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000038,
         27000000,
@@ -6050,6 +7104,16 @@
         "Fireball",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000038,
         27000006,
@@ -6097,6 +7161,16 @@
         "Barbarians",
         "Ice Spirit",
         "Hog Rider"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000040,
@@ -6148,6 +7222,16 @@
         "Skeletons",
         "Wall Breakers"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000040,
         26000065,
@@ -6196,6 +7280,16 @@
         "Wall Breakers",
         "Inferno Tower"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000040,
         26000065,
@@ -6243,6 +7337,16 @@
         "Heal Spirit",
         "Elixir Collector",
         "Three Musketeers"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000043,
@@ -6294,6 +7398,16 @@
         "Fireball",
         "Guards"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000044,
         26000108,
@@ -6341,6 +7455,16 @@
         "Witch",
         "The Log",
         "Ice Golem"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000045,
@@ -6390,6 +7514,16 @@
         "Minions",
         "Dart Goblin"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000047,
         26000065,
@@ -6438,6 +7572,16 @@
         "Electro Spirit",
         "Zappies"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000047,
         28000015,
@@ -6485,6 +7629,16 @@
         "Lightning",
         "Zap",
         "Mother Witch"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000050,
@@ -6536,6 +7690,16 @@
         "Bandit",
         "Mother Witch"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000050,
         26000108,
@@ -6583,6 +7747,16 @@
         "Barbarian Barrel",
         "Ronin",
         "Mother Witch"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000050,
@@ -6632,6 +7806,16 @@
         "Bandit",
         "Heal Spirit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000050,
         26000108,
@@ -6680,6 +7864,16 @@
         "Bandit",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000051,
         26000108,
@@ -6726,6 +7920,16 @@
         "Ice Spirit",
         "The Log",
         "Hog Rider"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000055,
@@ -6774,6 +7978,16 @@
         "Mother Witch",
         "Royal Ghost",
         "Bandit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000055,
@@ -6824,6 +8038,16 @@
         "Suspicious Bush",
         "Princess"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000056,
         26000069,
@@ -6871,6 +8095,16 @@
         "Mother Witch",
         "Suspicious Bush",
         "Goblin Demolisher"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000056,
@@ -6920,6 +8154,16 @@
         "Arrows",
         "Rage"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000060,
         26000108,
@@ -6968,6 +8212,16 @@
         "Electro Spirit",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000102,
         26000059,
@@ -7015,6 +8269,16 @@
         "Fireball",
         "Skeletons",
         "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000000,
@@ -7066,6 +8330,16 @@
         "Tornado",
         "Bomber"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000027,
@@ -7116,6 +8390,16 @@
         "Skeletons",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000065,
@@ -7163,6 +8447,16 @@
         "Goblin Barrel",
         "Ice Spirit",
         "Skeletons"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000000,
@@ -7212,6 +8506,16 @@
         "Berserker",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000065,
@@ -7260,6 +8564,16 @@
         "Barbarian Barrel",
         "Void"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000069,
@@ -7307,6 +8621,16 @@
         "Princess",
         "Void",
         "Goblin Gang"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000002,
@@ -7358,6 +8682,16 @@
         "Knight",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000004,
         26000010,
@@ -7374,56 +8708,6 @@
         26000072
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000004;26000010;26000072;28000001;26000021;26000064;26000000;28000015"
-    },
-    {
-      "name": "Королевские кабаны + Варварская бочка (герой) + Клетка с гоблином (эво)",
-      "archetype": "Свиньи",
-      "winrate": 100.0,
-      "meta_score": 20.65,
-      "wins": 1,
-      "losses": 0,
-      "draws": 0,
-      "games": 1,
-      "avg_elixir": 3.8,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Клетка с гоблином",
-        "Варварская бочка",
-        "Королевские рекруты",
-        "Мини-генераторы",
-        "Стрелы",
-        "Летучка",
-        "Королевские кабаны",
-        "Электрический дух"
-      ],
-      "card_names_en": [
-        "Goblin Cage",
-        "Barbarian Barrel",
-        "Royal Recruits",
-        "Zappies",
-        "Arrows",
-        "Flying Machine",
-        "Royal Hogs",
-        "Electro Spirit"
-      ],
-      "card_ids": [
-        27000012,
-        28000015,
-        26000047,
-        26000052,
-        28000001,
-        26000057,
-        26000059,
-        26000084
-      ],
-      "hero_card_ids": [
-        28000015
-      ],
-      "evolution_card_ids": [
-        27000012,
-        26000047
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000012;28000015;26000047;26000052;28000001;26000057;26000059;26000084"
     },
     {
       "name": "Рыцарь (герой) + Гоблинский бур (эво) + Пушка (эво)",
@@ -7455,6 +8739,16 @@
         "Mother Witch",
         "Berserker",
         "Giant Snowball"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000013,
@@ -7506,6 +8800,16 @@
         "Berserker",
         "Void"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000013,
         26000000,
@@ -7556,6 +8860,16 @@
         "Berserker",
         "Cannon"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000013,
         26000000,
@@ -7574,6 +8888,66 @@
         28000017
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000013;26000000;28000017;28000023;26000031;26000095;26000102;27000000"
+    },
+    {
+      "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Армия скелетов (эво)",
+      "archetype": "Бейт",
+      "winrate": 100.0,
+      "meta_score": 20.65,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0,
+      "games": 1,
+      "avg_elixir": 3.0,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Гоблинская бочка",
+        "Рыцарь",
+        "Армия скелетов",
+        "Пушка",
+        "Ракета",
+        "Ледяной дух",
+        "Принцесса",
+        "Бревно"
+      ],
+      "card_names_en": [
+        "Goblin Barrel",
+        "Knight",
+        "Skeleton Army",
+        "Cannon",
+        "Rocket",
+        "Ice Spirit",
+        "Princess",
+        "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        28000004,
+        26000000,
+        26000012,
+        27000000,
+        28000003,
+        26000030,
+        26000026,
+        28000011
+      ],
+      "hero_card_ids": [
+        26000000
+      ],
+      "evolution_card_ids": [
+        28000004,
+        26000012
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000004;26000000;26000012;27000000;28000003;26000030;26000026;28000011"
     },
     {
       "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Банда гоблинов",
@@ -7605,6 +8979,16 @@
         "Ice Spirit",
         "Princess",
         "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000004,
@@ -7655,6 +9039,16 @@
         "Bandit",
         "Electro Wizard"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000008,
         26000108,
@@ -7703,6 +9097,16 @@
         "Mega Knight",
         "Bandit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000008,
         26000108,
@@ -7750,6 +9154,16 @@
         "Furnace",
         "Guards",
         "Fireball"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000008,
@@ -7800,6 +9214,16 @@
         "Royal Delivery",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000014,
         26000059,
@@ -7847,6 +9271,16 @@
         "Goblin Demolisher",
         "Cannon",
         "Skeletons"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000017,
@@ -7898,6 +9332,16 @@
         "Void",
         "Tesla"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000017,
         26000093,
@@ -7945,6 +9389,16 @@
         "Skeletons",
         "Giant Snowball",
         "Cannon"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000023,
@@ -7994,6 +9448,16 @@
         "Mega Minion",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000034,
         26000085,
@@ -8042,6 +9506,16 @@
         "Arrows",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000003,
         26000034,
@@ -8060,6 +9534,64 @@
         26000007
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000003;26000034;26000007;28000010;26000052;26000025;28000001;28000015"
+    },
+    {
+      "name": "Гоблинский бур (эво) + Королева лучниц (эво) + Void",
+      "archetype": "Другие",
+      "winrate": 33.3,
+      "meta_score": 19.75,
+      "wins": 11,
+      "losses": 22,
+      "draws": 0,
+      "games": 33,
+      "avg_elixir": 3.1,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Void",
+        "Гоблинский бур",
+        "Королева лучниц",
+        "Рыцарь",
+        "Огненный дух",
+        "Скелеты",
+        "Гигантский снежок",
+        "Башня-бомбежка"
+      ],
+      "card_names_en": [
+        "Void",
+        "Goblin Drill",
+        "Archer Queen",
+        "Knight",
+        "Fire Spirit",
+        "Skeletons",
+        "Giant Snowball",
+        "Bomb Tower"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        28000023,
+        27000013,
+        26000072,
+        26000000,
+        26000031,
+        26000010,
+        28000017,
+        27000004
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        27000013,
+        26000072
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000023;27000013;26000072;26000000;26000031;26000010;28000017;27000004"
     },
     {
       "name": "Арбалет + Рыцарь (эво) + Тесла (эво)",
@@ -8091,6 +9623,16 @@
         "Fireball",
         "Goblin Gang",
         "X-Bow"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000000,
@@ -8140,6 +9682,16 @@
         "Fireball",
         "Cannon"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000008,
         26000049,
@@ -8188,6 +9740,16 @@
         "Void",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000093,
@@ -8204,54 +9766,6 @@
         26000000
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000093;26000000;26000107;26000030;26000010;28000023;28000011"
-    },
-    {
-      "name": "Гоблинский бур (эво) + Королева лучниц (эво) + Void",
-      "archetype": "Другие",
-      "winrate": 30.0,
-      "meta_score": 16.66,
-      "wins": 9,
-      "losses": 21,
-      "draws": 0,
-      "games": 30,
-      "avg_elixir": 3.1,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Void",
-        "Гоблинский бур",
-        "Королева лучниц",
-        "Рыцарь",
-        "Огненный дух",
-        "Скелеты",
-        "Гигантский снежок",
-        "Башня-бомбежка"
-      ],
-      "card_names_en": [
-        "Void",
-        "Goblin Drill",
-        "Archer Queen",
-        "Knight",
-        "Fire Spirit",
-        "Skeletons",
-        "Giant Snowball",
-        "Bomb Tower"
-      ],
-      "card_ids": [
-        28000023,
-        27000013,
-        26000072,
-        26000000,
-        26000031,
-        26000010,
-        28000017,
-        27000004
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        27000013,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000023;27000013;26000072;26000000;26000031;26000010;28000017;27000004"
     },
     {
       "name": "Всадник на кабане + Ледяной голем (герой) + Мушкетер (эво)",
@@ -8283,6 +9797,16 @@
         "The Log",
         "Ice Spirit",
         "Hog Rider"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000014,
@@ -8334,6 +9858,16 @@
         "Ronin",
         "Executioner"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000043,
         26000108,
@@ -8381,6 +9915,16 @@
         "Giant",
         "Zappies",
         "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000001,
@@ -8432,6 +9976,16 @@
         "Goblin Demolisher",
         "Fisherman"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000004,
         26000042,
@@ -8481,6 +10035,16 @@
         "Tombstone",
         "Fisherman"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000024,
         26000077,
@@ -8529,6 +10093,16 @@
         "The Log",
         "Hog Rider"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000055,
         26000108,
@@ -8545,6 +10119,64 @@
         26000056
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000055;26000108;26000056;28000000;26000005;26000030;28000011;26000021"
+    },
+    {
+      "name": "Королевские кабаны (эво) + Королева лучниц (эво) + Пушка",
+      "archetype": "Свиньи",
+      "winrate": 50.0,
+      "meta_score": 15.0,
+      "wins": 2,
+      "losses": 2,
+      "draws": 0,
+      "games": 4,
+      "avg_elixir": 2.9,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Пушка",
+        "Королевские кабаны",
+        "Королева лучниц",
+        "Огненный дух",
+        "Землетрясение",
+        "Королевская почта",
+        "Бревно",
+        "Скелеты"
+      ],
+      "card_names_en": [
+        "Cannon",
+        "Royal Hogs",
+        "Archer Queen",
+        "Fire Spirit",
+        "Earthquake",
+        "Royal Delivery",
+        "The Log",
+        "Skeletons"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        27000000,
+        26000059,
+        26000072,
+        26000031,
+        28000014,
+        28000018,
+        28000011,
+        26000010
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        26000059,
+        26000072
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000059;26000072;26000031;28000014;28000018;28000011;26000010"
     },
     {
       "name": "Боевой таран + Дровосек (эво) + Королева лучниц (эво)",
@@ -8576,6 +10208,16 @@
         "Battle Ram",
         "Barbarians",
         "Electro Wizard"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000016,
@@ -8625,6 +10267,16 @@
         "Mega Knight",
         "Barbarian Barrel"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000013,
         26000064,
@@ -8672,6 +10324,16 @@
         "Zappies",
         "Archers",
         "Rage"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000036,
@@ -8721,6 +10383,16 @@
         "Void",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000093,
@@ -8769,6 +10441,16 @@
         "Fireball",
         "P.E.K.K.A"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000050,
         26000042,
@@ -8787,6 +10469,66 @@
         26000036
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000050;26000042;26000036;26000005;28000008;26000046;28000000;26000004"
+    },
+    {
+      "name": "Шахтер + Berserker (герой) + Орда миньонов (эво)",
+      "archetype": "Контроль",
+      "winrate": 30.8,
+      "meta_score": 12.68,
+      "wins": 4,
+      "losses": 9,
+      "draws": 0,
+      "games": 13,
+      "avg_elixir": 3.0,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Орда миньонов",
+        "Berserker",
+        "Армия скелетов",
+        "Принцесса",
+        "Стенобои",
+        "Бревно",
+        "Башня-бомбежка",
+        "Шахтер"
+      ],
+      "card_names_en": [
+        "Minion Horde",
+        "Berserker",
+        "Skeleton Army",
+        "Princess",
+        "Wall Breakers",
+        "The Log",
+        "Bomb Tower",
+        "Miner"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000022,
+        26000102,
+        26000012,
+        26000026,
+        26000058,
+        28000011,
+        27000004,
+        26000032
+      ],
+      "hero_card_ids": [
+        26000102
+      ],
+      "evolution_card_ids": [
+        26000022,
+        26000012
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000022;26000102;26000012;26000026;26000058;28000011;27000004;26000032"
     },
     {
       "name": "Всадница на баране + П.Е.К.К.А. (эво) + Разряд (эво)",
@@ -8818,6 +10560,16 @@
         "Rage",
         "Goblin Demolisher",
         "Ram Rider"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000004,
@@ -8867,6 +10619,16 @@
         "Barbarian Barrel",
         "Cannon"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000049,
         26000108,
@@ -8882,6 +10644,126 @@
         26000049
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000049;26000108;26000093;26000107;26000010;28000023;28000015;27000000"
+    },
+    {
+      "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Армия скелетов (эво)",
+      "archetype": "Бейт",
+      "winrate": 40.0,
+      "meta_score": 11.76,
+      "wins": 2,
+      "losses": 3,
+      "draws": 0,
+      "games": 5,
+      "avg_elixir": 2.9,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Гоблинская бочка",
+        "Рыцарь",
+        "Армия скелетов",
+        "Бревно",
+        "Адская башня",
+        "Ледяной дух",
+        "Гоблин с дротиками",
+        "Принцесса"
+      ],
+      "card_names_en": [
+        "Goblin Barrel",
+        "Knight",
+        "Skeleton Army",
+        "The Log",
+        "Inferno Tower",
+        "Ice Spirit",
+        "Dart Goblin",
+        "Princess"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        28000004,
+        26000000,
+        26000012,
+        28000011,
+        27000003,
+        26000030,
+        26000040,
+        26000026
+      ],
+      "hero_card_ids": [
+        26000000
+      ],
+      "evolution_card_ids": [
+        28000004,
+        26000012
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000004;26000000;26000012;28000011;27000003;26000030;26000040;26000026"
+    },
+    {
+      "name": "Гигант (герой) + Разряд (эво) + Элитные варвары (эво)",
+      "archetype": "Гигант",
+      "winrate": 40.0,
+      "meta_score": 11.76,
+      "wins": 2,
+      "losses": 3,
+      "draws": 0,
+      "games": 5,
+      "avg_elixir": 3.8,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Разряд",
+        "Гигант",
+        "Элитные варвары",
+        "Громовержец",
+        "Темный принц",
+        "Ярость",
+        "Мегаминьон",
+        "Огненный шар"
+      ],
+      "card_names_en": [
+        "Zap",
+        "Giant",
+        "Elite Barbarians",
+        "Electro Wizard",
+        "Dark Prince",
+        "Rage",
+        "Mega Minion",
+        "Fireball"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        28000008,
+        26000003,
+        26000043,
+        26000042,
+        26000027,
+        28000002,
+        26000039,
+        28000000
+      ],
+      "hero_card_ids": [
+        26000003
+      ],
+      "evolution_card_ids": [
+        28000008,
+        26000043
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000008;26000003;26000043;26000042;26000027;28000002;26000039;28000000"
     },
     {
       "name": "Рыцарь (герой) + Гигантский снежок (эво) + Гоблинский бур (эво)",
@@ -8913,6 +10795,16 @@
         "Bomber",
         "Void",
         "Bomb Tower"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000017,
@@ -8964,6 +10856,16 @@
         "Fireball",
         "Knight"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000017,
         27000013,
@@ -9011,6 +10913,16 @@
         "Bomber",
         "Barbarian Barrel",
         "Void"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000011,
@@ -9060,6 +10972,16 @@
         "Fireball",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000000,
@@ -9078,54 +11000,62 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000000;26000072;27000008;26000010;26000084;28000000;28000011"
     },
     {
-      "name": "Шахтер + Berserker (герой) + Орда миньонов (эво)",
-      "archetype": "Контроль",
+      "name": "Королевские кабаны (эво) + Королева лучниц (эво) + Огненный шар",
+      "archetype": "Свиньи",
       "winrate": 27.3,
       "meta_score": 9.75,
       "wins": 3,
       "losses": 8,
       "draws": 0,
       "games": 11,
-      "avg_elixir": 3.0,
+      "avg_elixir": 3.1,
       "source": "Рейтинговые бои",
       "cards": [
-        "Орда миньонов",
-        "Berserker",
-        "Армия скелетов",
-        "Принцесса",
-        "Стенобои",
-        "Бревно",
-        "Башня-бомбежка",
-        "Шахтер"
+        "Огненный шар",
+        "Королевские кабаны",
+        "Королева лучниц",
+        "Рыцарь",
+        "Хижина гоблинов",
+        "Скелеты",
+        "Электрический дух",
+        "Варварская бочка"
       ],
       "card_names_en": [
-        "Minion Horde",
-        "Berserker",
-        "Skeleton Army",
-        "Princess",
-        "Wall Breakers",
-        "The Log",
-        "Bomb Tower",
-        "Miner"
+        "Fireball",
+        "Royal Hogs",
+        "Archer Queen",
+        "Knight",
+        "Goblin Hut",
+        "Skeletons",
+        "Electro Spirit",
+        "Barbarian Barrel"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
-        26000022,
-        26000102,
-        26000012,
-        26000026,
-        26000058,
-        28000011,
-        27000004,
-        26000032
+        28000000,
+        26000059,
+        26000072,
+        26000000,
+        27000001,
+        26000010,
+        26000084,
+        28000015
       ],
-      "hero_card_ids": [
-        26000102
-      ],
+      "hero_card_ids": [],
       "evolution_card_ids": [
-        26000022,
-        26000012
+        26000059,
+        26000072
       ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000022;26000102;26000012;26000026;26000058;28000011;27000004;26000032"
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000000;26000059;26000072;26000000;27000001;26000010;26000084;28000015"
     },
     {
       "name": "Адская гончая + Мегаминьон (герой) + Дракончик (эво)",
@@ -9157,6 +11087,16 @@
         "Void",
         "Bomb Tower",
         "Lava Hound"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000015,
@@ -9208,6 +11148,16 @@
         "Poison",
         "Goblin Hut"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000010,
         26000023,
@@ -9226,106 +11176,6 @@
         26000000
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000010;26000023;26000000;26000010;28000015;28000010;28000009;27000001"
-    },
-    {
-      "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Армия скелетов (эво)",
-      "archetype": "Бейт",
-      "winrate": 33.3,
-      "meta_score": 9.68,
-      "wins": 2,
-      "losses": 4,
-      "draws": 0,
-      "games": 6,
-      "avg_elixir": 2.9,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Гоблинская бочка",
-        "Рыцарь",
-        "Армия скелетов",
-        "Бревно",
-        "Адская башня",
-        "Ледяной дух",
-        "Гоблин с дротиками",
-        "Принцесса"
-      ],
-      "card_names_en": [
-        "Goblin Barrel",
-        "Knight",
-        "Skeleton Army",
-        "The Log",
-        "Inferno Tower",
-        "Ice Spirit",
-        "Dart Goblin",
-        "Princess"
-      ],
-      "card_ids": [
-        28000004,
-        26000000,
-        26000012,
-        28000011,
-        27000003,
-        26000030,
-        26000040,
-        26000026
-      ],
-      "hero_card_ids": [
-        26000000
-      ],
-      "evolution_card_ids": [
-        28000004,
-        26000012
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000004;26000000;26000012;28000011;27000003;26000030;26000040;26000026"
-    },
-    {
-      "name": "Гигант (герой) + Разряд (эво) + Элитные варвары (эво)",
-      "archetype": "Гигант",
-      "winrate": 33.3,
-      "meta_score": 9.68,
-      "wins": 2,
-      "losses": 4,
-      "draws": 0,
-      "games": 6,
-      "avg_elixir": 3.8,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Разряд",
-        "Гигант",
-        "Элитные варвары",
-        "Громовержец",
-        "Темный принц",
-        "Ярость",
-        "Мегаминьон",
-        "Огненный шар"
-      ],
-      "card_names_en": [
-        "Zap",
-        "Giant",
-        "Elite Barbarians",
-        "Electro Wizard",
-        "Dark Prince",
-        "Rage",
-        "Mega Minion",
-        "Fireball"
-      ],
-      "card_ids": [
-        28000008,
-        26000003,
-        26000043,
-        26000042,
-        26000027,
-        28000002,
-        26000039,
-        28000000
-      ],
-      "hero_card_ids": [
-        26000003
-      ],
-      "evolution_card_ids": [
-        28000008,
-        26000043
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000008;26000003;26000043;26000042;26000027;28000002;26000039;28000000"
     },
     {
       "name": "Арбалет + Пушка (эво) + Королева лучниц (эво)",
@@ -9357,6 +11207,16 @@
         "Fireball",
         "X-Bow",
         "Fire Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000011,
@@ -9405,6 +11265,16 @@
         "Bomber",
         "Minions",
         "Giant Snowball"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000000,
@@ -9456,6 +11326,16 @@
         "Tornado",
         "Lightning"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000000,
         26000034,
@@ -9506,6 +11386,16 @@
         "Skeletons",
         "X-Bow"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000000,
         26000072,
@@ -9553,6 +11443,16 @@
         "Ram Rider",
         "Goblin Hut",
         "Fireball"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000000,
@@ -9602,6 +11502,16 @@
         "Goblin Cage",
         "Lightning"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000000,
         26000108,
@@ -9650,6 +11560,16 @@
         "Zap",
         "Bomber"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000004,
         26000108,
@@ -9697,6 +11617,16 @@
         "Rage",
         "Void",
         "Ram Rider"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000004,
@@ -9747,6 +11677,16 @@
         "Cannon",
         "Arrows"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000007,
         26000000,
@@ -9767,54 +11707,64 @@
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000007;26000000;26000060;26000010;26000030;26000035;27000000;28000001"
     },
     {
-      "name": "Адская гончая + Надгробие (герой) + Варвары (эво)",
-      "archetype": "Лавалун",
+      "name": "Кладбище + Вышибала (герой) + Ведьма (эво)",
+      "archetype": "Кладбище",
       "winrate": 50.0,
       "meta_score": 9.45,
       "wins": 1,
       "losses": 1,
       "draws": 0,
       "games": 2,
-      "avg_elixir": 3.8,
+      "avg_elixir": 4.0,
       "source": "Рейтинговые бои",
       "cards": [
-        "Варвары",
-        "Надгробие",
-        "Разряд",
-        "Goblin Curse",
-        "Адская гончая",
-        "Феникс",
-        "Летучка",
-        "Шахтер"
+        "Ведьма",
+        "Вышибала",
+        "Гигантский снежок",
+        "Кладбище",
+        "Гигант",
+        "Мини-П.Е.К.К.А.",
+        "Миньоны",
+        "Стрелы"
       ],
       "card_names_en": [
-        "Barbarians",
-        "Tombstone",
-        "Zap",
-        "Goblin Curse",
-        "Lava Hound",
-        "Phoenix",
-        "Flying Machine",
-        "Miner"
+        "Witch",
+        "Bowler",
+        "Giant Snowball",
+        "Graveyard",
+        "Giant",
+        "Mini P.E.K.K.A",
+        "Minions",
+        "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
-        26000008,
-        27000009,
-        28000008,
-        28000024,
-        26000029,
-        26000087,
-        26000057,
-        26000032
+        26000007,
+        26000034,
+        28000017,
+        28000010,
+        26000003,
+        26000018,
+        26000005,
+        28000001
       ],
       "hero_card_ids": [
-        27000009
+        26000034
       ],
       "evolution_card_ids": [
-        26000008,
-        28000008
+        26000007,
+        28000017
       ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000008;27000009;28000008;28000024;26000029;26000087;26000057;26000032"
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000007;26000034;28000017;28000010;26000003;26000018;26000005;28000001"
     },
     {
       "name": "Всадница на баране + Колдун (эво) + Разряд (эво)",
@@ -9846,6 +11796,16 @@
         "Ram Rider",
         "Void",
         "Electro Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000017,
@@ -9895,6 +11855,16 @@
         "Ronin",
         "Arrows"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000030,
         26000025,
@@ -9943,6 +11913,16 @@
         "Ice Spirit",
         "Hog Rider"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000040,
         26000011,
@@ -9961,6 +11941,64 @@
         28000004
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000040;26000011;28000004;28000003;27000000;26000000;26000030;26000021"
+    },
+    {
+      "name": "Королевский гигант (эво) + Охотник (эво) + Монах",
+      "archetype": "Гигант",
+      "winrate": 50.0,
+      "meta_score": 9.45,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0,
+      "games": 2,
+      "avg_elixir": 3.8,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Охотник",
+        "Монах",
+        "Королевский гигант",
+        "Мини-генераторы",
+        "Рыбак",
+        "Void",
+        "Бревно",
+        "Электрический дух"
+      ],
+      "card_names_en": [
+        "Hunter",
+        "Monk",
+        "Royal Giant",
+        "Zappies",
+        "Fisherman",
+        "Void",
+        "The Log",
+        "Electro Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000044,
+        26000077,
+        26000024,
+        26000052,
+        26000061,
+        28000023,
+        28000011,
+        26000084
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        26000044,
+        26000024
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000044;26000077;26000024;26000052;26000061;28000023;28000011;26000084"
     },
     {
       "name": "Всадница на баране + Палач (эво) + Гигантский снежок (эво)",
@@ -9992,6 +12030,16 @@
         "Ram Rider",
         "Skeletons",
         "Void"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000045,
@@ -10041,6 +12089,16 @@
         "Heal Spirit",
         "Electro Wizard"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000046,
         26000036,
@@ -10088,6 +12146,16 @@
         "Skeletons",
         "Minion Giant",
         "Barbarian Barrel"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000049,
@@ -10139,6 +12207,16 @@
         "Mega Knight",
         "Bandit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000050,
         26000108,
@@ -10186,6 +12264,16 @@
         "Ram Rider",
         "Void",
         "Barbarian Barrel"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000050,
@@ -10235,6 +12323,16 @@
         "Barbarians",
         "Ronin"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000056,
         26000069,
@@ -10282,6 +12380,16 @@
         "Fire Spirit",
         "Lightning",
         "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000000,
@@ -10333,6 +12441,16 @@
         "Ice Spirit",
         "Hunter"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000065,
@@ -10349,56 +12467,6 @@
         26000026
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000065;26000026;28000011;28000023;28000004;26000030;26000044"
-    },
-    {
-      "name": "Рыцарь (герой) + Гоблинский бур (эво) + Гигантский снежок (эво)",
-      "archetype": "Другие",
-      "winrate": 50.0,
-      "meta_score": 9.45,
-      "wins": 1,
-      "losses": 1,
-      "draws": 0,
-      "games": 2,
-      "avg_elixir": 2.8,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Гоблинский бур",
-        "Рыцарь",
-        "Гигантский снежок",
-        "Void",
-        "Подрывник",
-        "Огненный дух",
-        "Скелеты",
-        "Тесла"
-      ],
-      "card_names_en": [
-        "Goblin Drill",
-        "Knight",
-        "Giant Snowball",
-        "Void",
-        "Bomber",
-        "Fire Spirit",
-        "Skeletons",
-        "Tesla"
-      ],
-      "card_ids": [
-        27000013,
-        26000000,
-        28000017,
-        28000023,
-        26000013,
-        26000031,
-        26000010,
-        27000006
-      ],
-      "hero_card_ids": [
-        26000000
-      ],
-      "evolution_card_ids": [
-        27000013,
-        28000017
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000013;26000000;28000017;28000023;26000013;26000031;26000010;27000006"
     },
     {
       "name": "Гоблинский бур (эво) + Гигантский снежок (эво) + Little Prince",
@@ -10431,6 +12499,16 @@
         "Fire Spirit",
         "Void"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000013,
         26000093,
@@ -10447,56 +12525,6 @@
         28000017
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000013;26000093;28000017;26000000;27000000;26000010;26000031;28000023"
-    },
-    {
-      "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Армия скелетов (эво)",
-      "archetype": "Бейт",
-      "winrate": 50.0,
-      "meta_score": 9.45,
-      "wins": 1,
-      "losses": 1,
-      "draws": 0,
-      "games": 2,
-      "avg_elixir": 3.0,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Гоблинская бочка",
-        "Рыцарь",
-        "Армия скелетов",
-        "Пушка",
-        "Ракета",
-        "Ледяной дух",
-        "Принцесса",
-        "Бревно"
-      ],
-      "card_names_en": [
-        "Goblin Barrel",
-        "Knight",
-        "Skeleton Army",
-        "Cannon",
-        "Rocket",
-        "Ice Spirit",
-        "Princess",
-        "The Log"
-      ],
-      "card_ids": [
-        28000004,
-        26000000,
-        26000012,
-        27000000,
-        28000003,
-        26000030,
-        26000026,
-        28000011
-      ],
-      "hero_card_ids": [
-        26000000
-      ],
-      "evolution_card_ids": [
-        28000004,
-        26000012
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000004;26000000;26000012;27000000;28000003;26000030;26000026;28000011"
     },
     {
       "name": "Гоблинская бочка (эво) + Рыцарь (герой) + Принцесса (эво)",
@@ -10528,6 +12556,16 @@
         "Ice Spirit",
         "The Log",
         "Inferno Tower"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000004,
@@ -10579,6 +12617,16 @@
         "Void",
         "Inferno Tower"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000004,
         26000000,
@@ -10628,6 +12676,16 @@
         "The Log",
         "Ice Spirit",
         "Tesla"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000004,
@@ -10679,6 +12737,16 @@
         "Fireball",
         "Bomber"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000008,
         26000018,
@@ -10729,6 +12797,16 @@
         "Bandit",
         "Flying Machine"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000008,
         26000108,
@@ -10776,6 +12854,16 @@
         "Barbarian Barrel",
         "Ronin",
         "Bomber"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         28000008,
@@ -10825,6 +12913,16 @@
         "Bomb Tower",
         "Void"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000017,
         26000093,
@@ -10841,54 +12939,6 @@
         26000010
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000017;26000093;26000010;26000000;26000107;26000031;27000004;28000023"
-    },
-    {
-      "name": "Королевские кабаны (эво) + Королева лучниц (эво) + Огненный шар",
-      "archetype": "Свиньи",
-      "winrate": 25.0,
-      "meta_score": 8.89,
-      "wins": 3,
-      "losses": 9,
-      "draws": 0,
-      "games": 12,
-      "avg_elixir": 3.1,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Огненный шар",
-        "Королевские кабаны",
-        "Королева лучниц",
-        "Рыцарь",
-        "Хижина гоблинов",
-        "Скелеты",
-        "Электрический дух",
-        "Варварская бочка"
-      ],
-      "card_names_en": [
-        "Fireball",
-        "Royal Hogs",
-        "Archer Queen",
-        "Knight",
-        "Goblin Hut",
-        "Skeletons",
-        "Electro Spirit",
-        "Barbarian Barrel"
-      ],
-      "card_ids": [
-        28000000,
-        26000059,
-        26000072,
-        26000000,
-        27000001,
-        26000010,
-        26000084,
-        28000015
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        26000059,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=28000000;26000059;26000072;26000000;27000001;26000010;26000084;28000015"
     },
     {
       "name": "Кладбище + Вышибала (герой) + Лучницы (эво)",
@@ -10920,6 +12970,16 @@
         "Zappies",
         "Barbarians",
         "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000001,
@@ -10971,6 +13031,16 @@
         "Rage",
         "Electro Wizard"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000060,
         26000018,
@@ -11021,6 +13091,16 @@
         "Ronin",
         "Bomber"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         28000017,
         26000108,
@@ -11068,6 +13148,16 @@
         "Bomber",
         "Skeletons",
         "Void"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000000,
@@ -11117,6 +13207,16 @@
         "Void",
         "Suspicious Bush"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000012,
         26000069,
@@ -11164,6 +13264,16 @@
         "Lightning",
         "Tornado",
         "Barbarian Barrel"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000012,
@@ -11215,6 +13325,16 @@
         "Electro Wizard",
         "Executioner"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000004,
         26000006,
@@ -11264,6 +13384,16 @@
         "Zap",
         "Bandit",
         "Fireball"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000004,
@@ -11315,6 +13445,16 @@
         "Night Witch",
         "Rage"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000007,
         26000018,
@@ -11365,6 +13505,16 @@
         "Elixir Collector",
         "Rage"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000008,
         26000036,
@@ -11381,6 +13531,66 @@
         26000072
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000008;26000036;26000072;26000046;28000016;26000050;27000007;28000002"
+    },
+    {
+      "name": "Адская гончая + Надгробие (герой) + Варвары (эво)",
+      "archetype": "Лавалун",
+      "winrate": 33.3,
+      "meta_score": 6.15,
+      "wins": 1,
+      "losses": 2,
+      "draws": 0,
+      "games": 3,
+      "avg_elixir": 3.8,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Варвары",
+        "Надгробие",
+        "Разряд",
+        "Goblin Curse",
+        "Адская гончая",
+        "Феникс",
+        "Летучка",
+        "Шахтер"
+      ],
+      "card_names_en": [
+        "Barbarians",
+        "Tombstone",
+        "Zap",
+        "Goblin Curse",
+        "Lava Hound",
+        "Phoenix",
+        "Flying Machine",
+        "Miner"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000008,
+        27000009,
+        28000008,
+        28000024,
+        26000029,
+        26000087,
+        26000057,
+        26000032
+      ],
+      "hero_card_ids": [
+        27000009
+      ],
+      "evolution_card_ids": [
+        26000008,
+        28000008
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000008;27000009;28000008;28000024;26000029;26000087;26000057;26000032"
     },
     {
       "name": "Шар (герой) + Армия скелетов (эво) + Орда миньонов (эво)",
@@ -11412,6 +13622,16 @@
         "Freeze",
         "Giant",
         "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000012,
@@ -11463,6 +13683,16 @@
         "Barbarians",
         "Suspicious Bush"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000012,
         26000069,
@@ -11510,6 +13740,16 @@
         "Sparky",
         "Skeleton Army",
         "Arrows"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000022,
@@ -11561,6 +13801,16 @@
         "Arrows",
         "Mother Witch"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000035,
         26000108,
@@ -11608,6 +13858,16 @@
         "Electro Spirit",
         "Skeletons",
         "Ice Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000040,
@@ -11659,6 +13919,16 @@
         "Suspicious Bush",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000056,
         26000011,
@@ -11708,6 +13978,16 @@
         "Royal Delivery",
         "Rocket",
         "The Log"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000006,
@@ -11759,6 +14039,16 @@
         "Ram Rider",
         "Bandit"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000050,
         26000072,
@@ -11807,6 +14097,16 @@
         "Void",
         "Zap"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000051,
         26000055,
@@ -11854,6 +14154,16 @@
         "Prince",
         "Freeze",
         "Minion Horde"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000008,
@@ -11904,6 +14214,16 @@
         "Goblin Curse",
         "Arrows"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000012,
         26000069,
@@ -11951,6 +14271,16 @@
         "Hog Rider",
         "Ronin",
         "Executioner"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         26000043,
@@ -12000,6 +14330,16 @@
         "Knight",
         "Fireball"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         26000049,
         26000023,
@@ -12018,54 +14358,6 @@
         28000008
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000049;26000023;28000008;26000031;27000001;26000107;26000000;28000000"
-    },
-    {
-      "name": "Арбалет + Рыцарь (эво) + Королева лучниц (эво)",
-      "archetype": "Осада",
-      "winrate": 25.0,
-      "meta_score": 4.56,
-      "wins": 1,
-      "losses": 3,
-      "draws": 0,
-      "games": 4,
-      "avg_elixir": 3.3,
-      "source": "Рейтинговые бои",
-      "cards": [
-        "Пушка",
-        "Рыцарь",
-        "Королева лучниц",
-        "Арбалет",
-        "Скелеты",
-        "Электрический дух",
-        "Void",
-        "Бревно"
-      ],
-      "card_names_en": [
-        "Cannon",
-        "Knight",
-        "Archer Queen",
-        "X-Bow",
-        "Skeletons",
-        "Electro Spirit",
-        "Void",
-        "The Log"
-      ],
-      "card_ids": [
-        27000000,
-        26000000,
-        26000072,
-        27000008,
-        26000010,
-        26000084,
-        28000023,
-        28000011
-      ],
-      "hero_card_ids": [],
-      "evolution_card_ids": [
-        26000000,
-        26000072
-      ],
-      "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000000;26000000;26000072;27000008;26000010;26000084;28000023;28000011"
     },
     {
       "name": "Рыцарь (герой) + Пушка (эво) + Гигантский снежок (эво)",
@@ -12097,6 +14389,16 @@
         "Goblin Drill",
         "Bomber",
         "Fire Spirit"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "card_ids": [
         27000000,
@@ -12148,6 +14450,16 @@
         "The Log",
         "Royal Delivery"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000000,
         26000059,
@@ -12196,6 +14508,16 @@
         "Ice Spirit",
         "The Log"
       ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "card_ids": [
         27000004,
         26000059,
@@ -12212,6 +14534,180 @@
         26000072
       ],
       "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000004;26000059;26000072;26000010;28000014;28000018;26000030;28000011"
+    },
+    {
+      "name": "Королевские кабаны (эво) + Королева лучниц (эво) + Башня-бомбежка",
+      "archetype": "Свиньи",
+      "winrate": 25.0,
+      "meta_score": 4.56,
+      "wins": 1,
+      "losses": 3,
+      "draws": 0,
+      "games": 4,
+      "avg_elixir": 3.0,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Башня-бомбежка",
+        "Королевские кабаны",
+        "Королева лучниц",
+        "Королевская почта",
+        "Скелеты",
+        "Бревно",
+        "Огненный дух",
+        "Землетрясение"
+      ],
+      "card_names_en": [
+        "Bomb Tower",
+        "Royal Hogs",
+        "Archer Queen",
+        "Royal Delivery",
+        "Skeletons",
+        "The Log",
+        "Fire Spirit",
+        "Earthquake"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        27000004,
+        26000059,
+        26000072,
+        28000018,
+        26000010,
+        28000011,
+        26000031,
+        28000014
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        26000059,
+        26000072
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000004;26000059;26000072;28000018;26000010;28000011;26000031;28000014"
+    },
+    {
+      "name": "Всадник на кабане + Тесла (эво) + Огненная лучница (эво)",
+      "archetype": "Хог",
+      "winrate": 14.3,
+      "meta_score": 4.01,
+      "wins": 2,
+      "losses": 12,
+      "draws": 0,
+      "games": 14,
+      "avg_elixir": 2.8,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Тесла",
+        "Шустрый шахтер",
+        "Огненная лучница",
+        "Землетрясение",
+        "Всадник на кабане",
+        "Электрический дух",
+        "Бревно",
+        "Скелеты"
+      ],
+      "card_names_en": [
+        "Tesla",
+        "Mighty Miner",
+        "Firecracker",
+        "Earthquake",
+        "Hog Rider",
+        "Electro Spirit",
+        "The Log",
+        "Skeletons"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        27000006,
+        26000065,
+        26000064,
+        28000014,
+        26000021,
+        26000084,
+        28000011,
+        26000010
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        27000006,
+        26000064
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=27000006;26000065;26000064;28000014;26000021;26000084;28000011;26000010"
+    },
+    {
+      "name": "Всадник на кабане + Элитные варвары (эво) + Орда миньонов (эво)",
+      "archetype": "Хог",
+      "winrate": 20.0,
+      "meta_score": 3.62,
+      "wins": 1,
+      "losses": 4,
+      "draws": 0,
+      "games": 5,
+      "avg_elixir": 4.5,
+      "source": "Рейтинговые бои",
+      "cards": [
+        "Элитные варвары",
+        "Barbarian King",
+        "Орда миньонов",
+        "Разряд",
+        "Заморозка",
+        "Всадник на кабане",
+        "Палач",
+        "Миньоны"
+      ],
+      "card_names_en": [
+        "Elite Barbarians",
+        "Barbarian King",
+        "Minion Horde",
+        "Zap",
+        "Freeze",
+        "Hog Rider",
+        "Executioner",
+        "Minions"
+      ],
+      "card_keys": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "card_ids": [
+        26000043,
+        26000108,
+        26000022,
+        28000008,
+        28000005,
+        26000021,
+        26000045,
+        26000005
+      ],
+      "hero_card_ids": [],
+      "evolution_card_ids": [
+        26000043,
+        26000022
+      ],
+      "deckLink": "https://link.clashroyale.com/deck/ru?deck=26000043;26000108;26000022;28000008;28000005;26000021;26000045;26000005"
     }
   ]
 }

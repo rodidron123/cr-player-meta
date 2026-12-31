@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a ranked-deck sample from recent official Clash Royale battle logs.
 
-No third-party scraping, no credentials or player identities in published output.
-Run with CR_API_TOKEN in the environment. Uses only Python's standard library.
+No third-party scraping or client-side credentials. Publishes only compact public leaderboard fields,
+aggregated deck statistics, and no battle logs. Run with CR_API_TOKEN in the environment.
 """
 import argparse
 import collections
@@ -67,20 +67,22 @@ def get_json(token, path):
             raise ApiError(None, "Clash Royale API unavailable or returned invalid JSON") from None
 
 
-def ranking_tags(fetch, now, limit):
-    def tags(path):
-        found, cursors = [], set()
+def ranking_data(fetch, now, limit):
+    def entries(path):
+        found, seen, cursors = [], set(), set()
         cursor = ""
         for _ in range(10):
             page = path + (("&after=" + quote(cursor, safe="")) if cursor else "")
             result = fetch(page)
-            # API contract: rankings are an object with an items array.
             if not isinstance(result, dict) or not isinstance(result.get("items"), list):
                 raise ApiError(None, "Invalid ranked leaderboard response")
             for item in result["items"]:
-                tag = item.get("tag") if isinstance(item, dict) else None
-                if isinstance(tag, str) and TAG_RE.fullmatch(tag) and tag not in found:
-                    found.append(tag)
+                if not isinstance(item, dict):
+                    continue
+                tag = item.get("tag")
+                if isinstance(tag, str) and TAG_RE.fullmatch(tag) and tag not in seen:
+                    found.append(item)
+                    seen.add(tag)
                     if len(found) == limit:
                         return found
             paging = result.get("paging") or {}
@@ -90,11 +92,31 @@ def ranking_tags(fetch, now, limit):
             cursors.add(cursor)
         return found
 
+    def public_players(items):
+        players = []
+        for position, item in enumerate(items, 1):
+            tag = item.get("tag")
+            if not isinstance(tag, str) or not TAG_RE.fullmatch(tag):
+                continue
+            name = item.get("name")
+            clan = item.get("clan")
+            score = item.get("score")
+            if type(score) is not int:
+                score = item.get("trophies")
+            players.append({
+                "rank": item.get("rank") if type(item.get("rank")) is int and item["rank"] > 0 else position,
+                "name": name.strip()[:80] if isinstance(name, str) and name.strip() else "Игрок",
+                "tag": tag,
+                "score": score if type(score) is int and score >= 0 else None,
+                "clan": clan.get("name", "")[:80] if isinstance(clan, dict) and isinstance(clan.get("name"), str) else "",
+            })
+        return players
+
     path = f"/locations/global/pathoflegend/players?limit={limit}"
     try:
-        found = tags(path)
+        found = entries(path)
         if found:
-            return found, "current"
+            return [item["tag"] for item in found], "current", public_players(found)
     except ApiError as exc:
         if exc.status not in (400, 404):
             raise
@@ -104,13 +126,19 @@ def ranking_tags(fetch, now, limit):
     previous_month = (now.replace(day=1) - dt.timedelta(days=1)).strftime("%Y-%m")
     for season in (current_month, previous_month):
         try:
-            found = tags(f"/locations/global/pathoflegend/{season}/rankings/players?limit={limit}")
+            found = entries(f"/locations/global/pathoflegend/{season}/rankings/players?limit={limit}")
             if found:
-                return found, season
+                return [item["tag"] for item in found], season, public_players(found)
         except ApiError as exc:
             if exc.status not in (400, 404):
                 raise
     raise ApiError(None, "No ranked leaderboard players were returned")
+
+
+def ranking_tags(fetch, now, limit):
+    """Compatibility wrapper used by callers that need only seed tags."""
+    tags, seed, _ = ranking_data(fetch, now, limit)
+    return tags, seed
 
 
 def catalog_map(payload, image_keys=None):
@@ -277,7 +305,7 @@ def aggregate(logs, cards, labels, now, window_hours=72, max_decks=250):
 
 
 def collect(fetch, labels, now, limit=100, window_hours=72, max_decks=250, delay=0.15):
-    tags, seed = ranking_tags(fetch, now, limit)
+    tags, seed, top_players = ranking_data(fetch, now, limit)
     image_keys = json.loads((ROOT / "data/card_keys.json").read_text(encoding="utf-8"))
     cards = catalog_map(fetch("/cards"), image_keys)
     logs = []
@@ -302,6 +330,8 @@ def collect(fetch, labels, now, limit=100, window_hours=72, max_decks=250, delay
         "source": "official_ranked_battlelogs",
         "sample": {"mode": "ranked", "window_hours": window_hours, "seed_leaderboard": seed,
                    "players_requested": len(tags), "players_fetched": len(logs), **counts},
+        "leaderboard_season": seed,
+        "top_players": top_players,
         "decks": decks,
     }
 
@@ -335,3 +365,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -122,7 +122,7 @@ def catalog_map(payload):
             continue
         card_id, name, cost = card.get("id"), card.get("name"), card.get("elixirCost")
         if type(card_id) is int and 26000000 <= card_id < 29000000 and isinstance(name, str) and name:
-            cards[card_id] = {"name": name, "cost": cost if type(cost) is int and 0 <= cost <= 10 else None}
+            cards[card_id] = {"name": name, "key": card.get("key"), "cost": cost if type(cost) is int and 0 <= cost <= 10 else None}
     if not cards:
         raise ValueError("Empty card catalogue")
     return cards
@@ -264,6 +264,7 @@ def aggregate(logs, cards, labels, now, window_hours=72, max_decks=250):
             "source": "Рейтинговые бои",
             "cards": names,
             "card_names_en": [cards[i]["name"] for i in ids],
+            "card_keys": [cards[i]["key"] for i in ids],
             "card_ids": ids,
             "hero_card_ids": heroes,
             "evolution_card_ids": evos,

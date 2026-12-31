@@ -23,6 +23,7 @@
     color:#06220f;font-weight:800;cursor:pointer}
   .btn-refresh{grid-column:1/-1;border:none;background:#2a3357;
     color:#fff;font-weight:700;cursor:pointer}
+  .token-input{grid-column:1/-1}
   .player-box{display:none;background:#141a30;border:1px solid var(--border);
     border-radius:14px;padding:12px;margin-bottom:12px}
   .badge{display:inline-block;padding:3px 8px;border-radius:999px;
@@ -63,8 +64,9 @@
 </div>
 
 <div class="row">
-  <input id="tag" placeholder="Тег игрока (#XXXXXX)" autocomplete="off">
+  <input id="tag" placeholder="Тег игрока (#2PYLGQ)" autocomplete="off">
   <input id="minLevel" type="number" min="1" max="16" value="16" title="Макс. уровень 16">
+  <input id="githubToken" class="token-input" type="password" placeholder="GitHub PAT (не сохраняется)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub токен для запроса">
   <button class="btn-find" id="btnFind" onclick="applyPlayer()">🎯 Подобрать под игрока</button>
 </div>
 
@@ -75,23 +77,105 @@
 <script>
 const GH_OWNER = "rodidron123";
 const GH_REPO  = "cr-player-meta";
-const GH_PAT   = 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 ;
 
 let META = [];
 let PLAYER = null;
+let REQUESTED_TAG = "";
+const MAX_CARD_LEVEL = 16;
+
+function escapeHtml(value){
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[ch]);
+}
+
+function normalizeTag(value){
+  const tag = String(value ?? "").trim().toUpperCase().replace(/^#/, "");
+  return /^[0289PYLQGRJCUV]{3,}$/.test(tag) ? "#" + tag : null;
+}
+
+function validateMeta(data){
+  if(!data || typeof data.season !== "string" ||
+     typeof data.updated_at !== "string" || !Number.isFinite(Date.parse(data.updated_at)) ||
+     !Array.isArray(data.decks)) throw new Error("Некорректная структура меты");
+
+  for(const d of data.decks){
+    if(!d || !["name", "archetype", "source"].every(key => typeof d[key] === "string" && d[key].trim()) ||
+       !Number.isFinite(d.winrate) || d.winrate < 0 || d.winrate > 100 ||
+       !Number.isFinite(d.avg_elixir) || d.avg_elixir < 1 || d.avg_elixir > 10 ||
+       !Number.isInteger(d.games) || d.games < 0 ||
+       !Array.isArray(d.cards) || d.cards.length !== 8 ||
+       !d.cards.every(n => typeof n === "string" && n.trim()) ||
+       new Set(d.cards).size !== 8 ||
+       !Array.isArray(d.card_ids) || d.card_ids.length !== 8 ||
+       !d.card_ids.every(id => Number.isInteger(id) && id >= 26000000 && id < 29000000) ||
+       new Set(d.card_ids).size !== 8){
+      throw new Error("Некорректные данные колоды");
+    }
+
+    if(d.hero_card_ids !== undefined &&
+       (!Array.isArray(d.hero_card_ids) ||
+        new Set(d.hero_card_ids).size !== d.hero_card_ids.length ||
+        !d.hero_card_ids.every(id => d.card_ids.includes(id)))){
+      throw new Error("Некорректные ID героев");
+    }
+
+    const url = new URL(d.deckLink);
+    if(url.protocol !== "https:" || url.hostname !== "link.clashroyale.com" ||
+       url.searchParams.get("deck") !== d.card_ids.join(";")){
+      throw new Error("Ссылка не соответствует картам колоды");
+    }
+  }
+  return data;
+}
+
+function normalizeCardLevel(card){
+  if(!Number.isInteger(card.level) || !Number.isInteger(card.maxLevel) ||
+     card.maxLevel < 1 || card.maxLevel > MAX_CARD_LEVEL ||
+     card.level < 1 || card.level > card.maxLevel) return 0;
+  return card.level + MAX_CARD_LEVEL - card.maxLevel;
+}
+
+function parsePlayer(data){
+  if(!data || typeof data.name !== "string" || !normalizeTag(data.tag) ||
+     !Number.isInteger(data.trophies) || data.trophies < 0 ||
+     !Array.isArray(data.cards)) throw new Error("Некорректный JSON игрока");
+  const cards = new Map();
+  for(const card of data.cards){
+    if(!card || !Number.isInteger(card.id) || !normalizeCardLevel(card) || cards.has(card.id)){
+      throw new Error("Некорректная карта в профиле");
+    }
+    cards.set(card.id, {
+      level: normalizeCardLevel(card),
+      heroUnlocked: !!(card.evolutionLevel & 2)
+    });
+  }
+  return {name:data.name, tag:normalizeTag(data.tag), trophies:data.trophies, cards};
+}
+
+function showPlayerMessage(message, isError=false){
+  const box = document.getElementById("playerBox");
+  box.style.display = "block";
+  box.style.color = isError ? "var(--red)" : "";
+  box.textContent = message;
+}
 
 async function loadMeta(){
   try{
     const r = await fetch("data/meta_decks.json?ts=" + Date.now());
     if(!r.ok) throw new Error();
-    const data = await r.json();
-    META = data.decks || [];
+    const data = validateMeta(await r.json());
+    META = data.decks;
     document.getElementById("metaInfo").textContent =
       `Сезон ${data.season} · ${(data.updated_at||"").slice(0,16).replace("T"," ")} UTC · ${META.length} колод`;
     buildArchetypes();
     renderDecks();
   }catch(e){
-    document.getElementById("metaInfo").textContent = "data/meta_decks.json не найден";
+    META = [];
+    document.getElementById("metaInfo").textContent = "Не удалось загрузить корректные данные меты";
+    buildArchetypes();
+    renderDecks();
+    console.error("Ошибка meta_decks.json:", e.message);
   }
 }
 
@@ -100,54 +184,63 @@ function buildArchetypes(){
   const cur = sel.value;
   sel.innerHTML = '<option value="">Все архетипы</option>';
   [...new Set(META.map(d => d.archetype).filter(Boolean))].sort()
-    .forEach(a => sel.insertAdjacentHTML("beforeend", `<option>${a}</option>`));
+    .forEach(a => sel.insertAdjacentHTML("beforeend", `<option>${escapeHtml(a)}</option>`));
   sel.value = cur;
 }
 
 async function applyPlayer(){
-  const tag = document.getElementById("tag").value.trim();
-  if(!tag){ alert("Введи тег игрока, например #ABC123"); return; }
-  if(GH_PAT.includes("ВСТАВЬ")){ alert("Вставь GitHub PAT в переменную GH_PAT"); return; }
+  const tag = normalizeTag(document.getElementById("tag").value);
+  if(!tag){ alert("Введи правильный тег игрока, например #2PYLGQ"); return; }
+  const tokenInput = document.getElementById("githubToken");
+  const token = tokenInput.value.trim();
+  if(!token){ alert("Введи GitHub PAT для отправки запроса"); tokenInput.focus(); return; }
 
-  const box = document.getElementById("playerBox");
   const btn = document.getElementById("btnFind");
-  box.style.display = "block";
-  box.innerHTML = "Запрос отправлен в GitHub Actions. Подожди 20–30 сек и нажми «Обновить».";
+  REQUESTED_TAG = tag;
+  document.getElementById("tag").value = tag;
+  PLAYER = null;
+  renderDecks();
+  showPlayerMessage("Отправляем запрос в GitHub Actions…");
   btn.disabled = true;
 
   try{
     const resp = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/dispatches`, {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${GH_PAT}`,
+        "Authorization": `Bearer ${token}`,
         "Accept": "application/vnd.github+json",
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ event_type: "fetch-player", client_payload: { tag } })
     });
     if(!resp.ok) throw new Error("Ошибка GitHub API: " + resp.status);
-    box.innerHTML = "✅ Запрос отправлен. Через 20–30 сек нажми «Обновить».";
+    showPlayerMessage("✅ Запрос отправлен. Через 20–30 сек нажми «Обновить».");
   }catch(e){
-    box.innerHTML = `<span style="color:var(--red)">${e.message}</span>`;
+    showPlayerMessage(e.message, true);
   }finally{
     btn.disabled = false;
   }
 }
 
-async function loadPlayer(){
+async function loadPlayer(expectedTag){
   try{
     const r = await fetch("data/player.json?ts=" + Date.now());
-    if(!r.ok) return null;
-    const p = await r.json();
-    const cards = {};
-    (p.cards || []).forEach(c => cards[c.name] = c.level);
-    PLAYER = {name:p.name, tag:p.tag, trophies:p.trophies, cards};
+    if(!r.ok) throw new Error("Профиль ещё не загружен");
+    const p = parsePlayer(await r.json());
+    if(expectedTag && p.tag !== expectedTag){
+      throw new Error("Ожидаем данные игрока " + expectedTag + ". Обнови страницу позже.");
+    }
     return p;
-  }catch(e){ return null; }
+  }catch(e){
+    showPlayerMessage(e.message, true);
+    return null;
+  }
 }
 
 function renderDecks(){
-  const minLevel = parseInt(document.getElementById("minLevel").value) || 16;
+  const input = Number(document.getElementById("minLevel").value);
+  const minLevel = Number.isFinite(input) && input > 0
+    ? Math.min(MAX_CARD_LEVEL, Math.max(1, Math.floor(input))) : MAX_CARD_LEVEL;
   const q = document.getElementById("search").value.toLowerCase().trim();
   const arch = document.getElementById("archetype").value;
 
@@ -160,10 +253,13 @@ function renderDecks(){
   if(PLAYER){
     decks = decks.map(d => {
       let ok=0, warn=0, bad=0;
-      const detail = d.cards.map(name => {
-        const lv = PLAYER.cards[name] || 0;
-        if(lv >= minLevel){ ok++; return {name, level:lv, status:"ok"}; }
-        if(lv > 0){ warn++; return {name, level:lv, status:"warn"}; }
+      const detail = d.cards.map((name, i) => {
+        const id = d.card_ids[i];
+        const card = PLAYER.cards.get(id);
+        const lv = card?.level || 0;
+        const missingHero = d.hero_card_ids?.includes(id) && !card?.heroUnlocked;
+        if(lv >= minLevel && !missingHero){ ok++; return {name, level:lv, status:"ok"}; }
+        if(lv > 0){ warn++; return {name, level:lv, status:"warn", missingHero}; }
         bad++; return {name, level:0, status:"bad"};
       });
       return {...d, detail, ok, warn, bad};
@@ -179,33 +275,39 @@ function renderDecks(){
     const cardsHtml = items.map(c => {
       const cls = PLAYER ? c.status : "";
       const lv = PLAYER ? (c.level ? `ур.${c.level}` : "нет") : "";
-      return `<div class="c ${cls}">${lv ? `<span class="lv">${lv}</span>` : ""}<div>${c.name}</div></div>`;
+      return `<div class="c ${cls}">${lv ? `<span class="lv">${lv}</span>` : ""}<div>${escapeHtml(c.name)}</div>${c.missingHero ? '<div>Герой закрыт</div>' : ''}</div>`;
     }).join("");
-    const wr = d.winrate || 0;
+    const wr = d.winrate;
     return `<div class="deck">
       <div class="deck-head">
-        <div class="deck-title">${d.name}</div>
-        <div class="win">${wr ? wr.toFixed(1)+"% побед" : "—"}</div>
+        <div class="deck-title">${escapeHtml(d.name)}</div>
+        <div class="win">${wr.toFixed(1)}% побед</div>
       </div>
       <div class="meta-line">
-        ${d.archetype ? `<span class="pill">${d.archetype}</span>` : ""}
-        <span>⚡ ${d.avg_elixir || "?"}</span>
+        ${d.archetype ? `<span class="pill">${escapeHtml(d.archetype)}</span>` : ""}
+        <span>⚡ ${d.avg_elixir.toFixed(1)}</span>
         ${d.games ? `<span>${d.games.toLocaleString("ru-RU")} игр</span>` : ""}
-        ${d.source ? `<span>${d.source}</span>` : ""}
+        ${d.source ? `<span>${escapeHtml(d.source)}</span>` : ""}
       </div>
       <div class="cards">${cardsHtml}</div>
-      ${d.deckLink ? `<button class="copy" onclick="navigator.clipboard.writeText('${d.deckLink}');this.textContent='✅ Скопировано!'">📋 Скопировать колоду</button>` : ""}
+      ${d.hero_card_ids?.length ? '<div class="sub">После импорта выбери форму героя в соответствующем слоте.</div>' : ''}
+      <button class="copy" data-deck-link="${escapeHtml(d.deckLink)}">📋 Скопировать колоду</button>
     </div>`;
   }).join("") || `<p class="sub">Ничего не найдено.</p>`;
 }
 
 async function refreshAll(){
   await loadMeta();
-  const p = await loadPlayer();
+  const expectedTag = REQUESTED_TAG || normalizeTag(document.getElementById("tag").value);
+  const p = await loadPlayer(expectedTag);
+  if(REQUESTED_TAG && REQUESTED_TAG !== expectedTag) return;
+  PLAYER = p;
   if(p){
-    document.getElementById("playerBox").style.display = "block";
-    document.getElementById("playerBox").innerHTML = `<div class="row">
-      <div><b>${p.name}</b> <span class="badge">${p.tag}</span></div>
+    const box = document.getElementById("playerBox");
+    box.style.display = "block";
+    box.style.color = "";
+    box.innerHTML = `<div class="row">
+      <div><b>${escapeHtml(p.name)}</b> <span class="badge">${escapeHtml(p.tag)}</span></div>
       <div class="badge">🏆 ${p.trophies}</div>
     </div>`;
   }
@@ -215,6 +317,16 @@ async function refreshAll(){
 document.getElementById("search").addEventListener("input", renderDecks);
 document.getElementById("archetype").addEventListener("change", renderDecks);
 document.getElementById("minLevel").addEventListener("change", renderDecks);
+document.getElementById("decks").addEventListener("click", async event => {
+  const button = event.target.closest("button[data-deck-link]");
+  if(!button) return;
+  try{
+    await navigator.clipboard.writeText(button.dataset.deckLink);
+    button.textContent = "✅ Скопировано!";
+  }catch(e){
+    button.textContent = "Не удалось скопировать";
+  }
+});
 
 loadMeta();
 </script>

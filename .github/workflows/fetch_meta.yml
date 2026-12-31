@@ -1,6 +1,12 @@
 name: Update Ranked Meta
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_meta.py'
+      - '.github/workflows/fetch_meta.yml'
+      - 'data/card_names_ru.json'
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:

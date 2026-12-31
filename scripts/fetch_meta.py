@@ -113,7 +113,7 @@ def ranking_tags(fetch, now, limit):
     raise ApiError(None, "No ranked leaderboard players were returned")
 
 
-def catalog_map(payload):
+def catalog_map(payload, image_keys=None):
     if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
         raise ValueError("Invalid card catalogue")
     cards = {}
@@ -122,7 +122,7 @@ def catalog_map(payload):
             continue
         card_id, name, cost = card.get("id"), card.get("name"), card.get("elixirCost")
         if type(card_id) is int and 26000000 <= card_id < 29000000 and isinstance(name, str) and name:
-            cards[card_id] = {"name": name, "key": card.get("key"), "cost": cost if type(cost) is int and 0 <= cost <= 10 else None}
+            cards[card_id] = {"name": name, "key": card.get("key") or (image_keys or {}).get(str(card_id)), "cost": cost if type(cost) is int and 0 <= cost <= 10 else None}
     if not cards:
         raise ValueError("Empty card catalogue")
     return cards
@@ -278,7 +278,8 @@ def aggregate(logs, cards, labels, now, window_hours=72, max_decks=250):
 
 def collect(fetch, labels, now, limit=100, window_hours=72, max_decks=250, delay=0.15):
     tags, seed = ranking_tags(fetch, now, limit)
-    cards = catalog_map(fetch("/cards"))
+    image_keys = json.loads((ROOT / "data/card_keys.json").read_text(encoding="utf-8"))
+    cards = catalog_map(fetch("/cards"), image_keys)
     logs = []
     for tag in tags:
         try:

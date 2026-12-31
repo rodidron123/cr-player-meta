@@ -20,11 +20,16 @@ jobs:
         env:
           CR_API_TOKEN: ${{ secrets.CR_API_TOKEN }}
           PLAYER_TAG: ${{ github.event.client_payload.tag }}
+          REQUEST_ID: ${{ github.event.client_payload.request_id }}
         run: |
           TAG=${PLAYER_TAG^^}
           TAG=${TAG#\#}
           if [[ ! "$TAG" =~ ^[0289PYLQGRJCUV]{3,}$ ]]; then
             echo "Invalid player tag" >&2
+            exit 1
+          fi
+          if [[ -n "$REQUEST_ID" && ! "$REQUEST_ID" =~ ^[a-z0-9-]{1,64}$ ]]; then
+            echo "Invalid request ID" >&2
             exit 1
           fi
           if [[ -z "$CR_API_TOKEN" ]]; then
@@ -38,8 +43,8 @@ jobs:
             --retry 2 -H "Authorization: Bearer $CR_API_TOKEN" \
             "https://proxy.royaleapi.dev/v1/players/%23$TAG" \
             -o "$TEMP_JSON"
-          python3 - "$TEMP_JSON" "$TAG" <<'PY'
-          import json, sys
+          python3 - "$TEMP_JSON" "$TAG" "$REQUEST_ID" <<'PY'
+          import datetime, json, sys
 
           with open(sys.argv[1], encoding="utf-8") as file:
               player = json.load(file)
@@ -61,6 +66,11 @@ jobs:
               and len({card["id"] for card in player["cards"]}) == len(player["cards"])
           ):
               raise SystemExit("Invalid player JSON")
+          player["_fetch"] = {"request_id": sys.argv[3],
+                             "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
+          with open(sys.argv[1], "w", encoding="utf-8") as file:
+              json.dump(player, file, ensure_ascii=False)
+              file.write("\n")
           PY
           mv "$TEMP_JSON" data/player.json
 
@@ -71,5 +81,12 @@ jobs:
           git add data/player.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: fetch player data"
-            git push
+            for attempt in 1 2 3; do
+              if git push; then
+                exit 0
+              fi
+              git pull --rebase
+              sleep "$attempt"
+            done
+            exit 1
           fi

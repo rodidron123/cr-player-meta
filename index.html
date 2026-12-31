@@ -35,6 +35,7 @@
   .deck-title{font-weight:800;font-size:1.02rem}
   .win{background:#12331f;color:var(--green);border-radius:12px;padding:6px 10px;
     font-weight:800;font-size:.82rem;white-space:nowrap;height:fit-content}
+  .win.low{background:#332031;color:#fca5a5}
   .meta-line{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);
     font-size:.78rem;margin:8px 0;align-items:center}
   .pill{background:#26304f;color:#cbd5ff;padding:2px 8px;border-radius:999px}
@@ -48,40 +49,65 @@
   .c.bad{border-color:var(--red);opacity:.6}
   .copy{margin-top:10px;width:100%;padding:10px;border:none;border-radius:10px;
     background:#ffb4c8;color:#111;font-weight:700;cursor:pointer}
+  .compat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:.8rem}
+  .compat strong{color:var(--green)}
+  .compat .near{color:#fbbf24}
+  .c.has-level{padding-top:23px}
+  .form-label{font-size:.64rem;color:#cbd5ff;margin-top:3px}
+  .c .warning{color:#fbbf24}
+  .meta-status{color:var(--muted);font-size:.8rem;margin:4px 0 12px}
+  #moreDecks{display:none;width:100%;font-weight:700;cursor:pointer;margin:8px 0 16px}
   @media(max-width:520px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<div class="banner">🎄 Новогодний вайп · Санкт-Петербург</div>
 <h1>Мета Clash Royale</h1>
 <div class="sub" id="metaInfo">Загрузка...</div>
+<div class="meta-status" id="metaStatus" role="status"></div>
 
 <div class="row">
   <input id="search" placeholder="Поиск по карте...">
   <select id="archetype"><option value="">Все архетипы</option></select>
-  <button class="btn-refresh" onclick="refreshAll()">🔄 Обновить</button>
+  <select id="fitFilter" aria-label="Совместимость">
+    <option value="all">Все варианты</option>
+    <option value="available">Все карты и формы доступны</option>
+    <option value="ready">Готовы на целевом уровне</option>
+  </select>
+  <select id="sortMode" aria-label="Сортировка">
+    <option value="fit">Лучше подходят игроку</option>
+    <option value="reliable">Надёжность статистики</option>
+    <option value="winrate">Процент побед</option>
+    <option value="popular">Число боёв</option>
+  </select>
+  <button class="btn-refresh" onclick="refreshAll()">🔄 Обновить данные</button>
 </div>
 
 <div class="row">
   <input id="tag" placeholder="Тег игрока (#2PYLGQ)" autocomplete="off">
-  <input id="minLevel" type="number" min="1" max="16" value="16" title="Макс. уровень 16">
+  <input id="minLevel" type="number" min="1" max="16" placeholder="Уровень (авто)" aria-label="Целевой уровень карты, пусто — автоматически">
   <input id="githubToken" class="token-input" type="password" placeholder="GitHub PAT (не сохраняется)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub токен для запроса">
   <button class="btn-find" id="btnFind" onclick="applyPlayer()">🎯 Подобрать под игрока</button>
+  <button class="btn-refresh" id="btnMeta" onclick="requestMeta()">Собрать актуальную мету</button>
 </div>
 
 <div class="player-box" id="playerBox"></div>
-<div class="section-title">🎁 Сильные колоды</div>
+<div class="section-title" id="resultTitle">Рейтинговые колоды</div>
 <div id="decks"></div>
+<button id="moreDecks" type="button">Показать ещё</button>
 
 <script>
 const GH_OWNER = "rodidron123";
 const GH_REPO  = "cr-player-meta";
 
 let META = [];
+let META_INFO = null;
 let PLAYER = null;
 let REQUESTED_TAG = "";
+let REQUESTED_ID = "";
 const MAX_CARD_LEVEL = 16;
+const PAGE_SIZE = 24;
+let visibleLimit = PAGE_SIZE;
 
 function escapeHtml(value){
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
@@ -99,25 +125,49 @@ function validateMeta(data){
      typeof data.updated_at !== "string" || !Number.isFinite(Date.parse(data.updated_at)) ||
      !Array.isArray(data.decks)) throw new Error("Некорректная структура меты");
 
+  const live = data.source === "official_ranked_battlelogs";
+  if(live && (!data.sample || data.sample.mode !== "ranked" ||
+      !["battle_count", "observations", "unique_variants", "players_requested", "players_fetched", "window_hours"].every(k => Number.isInteger(data.sample[k]) && data.sample[k] > 0) ||
+      data.sample.players_fetched > data.sample.players_requested ||
+      data.sample.observations > data.sample.battle_count * 2 ||
+      data.sample.unique_variants < data.decks.length)){
+    throw new Error("Некорректная статистика выборки");
+  }
+  const seenVariants = new Set();
   for(const d of data.decks){
     if(!d || !["name", "archetype", "source"].every(key => typeof d[key] === "string" && d[key].trim()) ||
        !Number.isFinite(d.winrate) || d.winrate < 0 || d.winrate > 100 ||
-       !Number.isFinite(d.avg_elixir) || d.avg_elixir < 1 || d.avg_elixir > 10 ||
+       (d.avg_elixir !== null && (!Number.isFinite(d.avg_elixir) || d.avg_elixir < 1 || d.avg_elixir > 10)) ||
        !Number.isInteger(d.games) || d.games < 0 ||
        !Array.isArray(d.cards) || d.cards.length !== 8 ||
        !d.cards.every(n => typeof n === "string" && n.trim()) ||
-       new Set(d.cards).size !== 8 ||
        !Array.isArray(d.card_ids) || d.card_ids.length !== 8 ||
        !d.card_ids.every(id => Number.isInteger(id) && id >= 26000000 && id < 29000000) ||
        new Set(d.card_ids).size !== 8){
       throw new Error("Некорректные данные колоды");
     }
 
-    if(d.hero_card_ids !== undefined &&
-       (!Array.isArray(d.hero_card_ids) ||
-        new Set(d.hero_card_ids).size !== d.hero_card_ids.length ||
-        !d.hero_card_ids.every(id => d.card_ids.includes(id)))){
-      throw new Error("Некорректные ID героев");
+    for(const key of ["hero_card_ids", "evolution_card_ids"]){
+      if(d[key] !== undefined &&
+         (!Array.isArray(d[key]) || new Set(d[key]).size !== d[key].length ||
+          !d[key].every(id => d.card_ids.includes(id)))){
+        throw new Error("Некорректные ID специальных форм");
+      }
+    }
+    if((d.hero_card_ids || []).some(id => (d.evolution_card_ids || []).includes(id))) throw new Error("Конфликт форм карты");
+    if(d.card_names_en !== undefined &&
+       (!Array.isArray(d.card_names_en) || d.card_names_en.length !== 8 ||
+        !d.card_names_en.every(n => typeof n === "string" && n.trim()))) throw new Error("Некорректные английские названия");
+    if(live){
+      if(!["wins", "losses", "draws"].every(k => Number.isInteger(d[k]) && d[k] >= 0) ||
+         d.games < 1 || d.wins + d.losses + d.draws !== d.games ||
+         Math.abs(d.winrate - 100 * d.wins / d.games) > 0.051 ||
+         !Number.isFinite(d.meta_score) || d.meta_score < 0 || d.meta_score > d.winrate + 0.051){
+        throw new Error("Некорректные результаты боёв");
+      }
+      const variant = d.card_ids.map(id => id + ":" + ((d.hero_card_ids || []).includes(id) ? 2 : (d.evolution_card_ids || []).includes(id) ? 1 : 0)).sort().join(",");
+      if(seenVariants.has(variant)) throw new Error("Дубликат варианта колоды");
+      seenVariants.add(variant);
     }
 
     const url = new URL(d.deckLink);
@@ -147,10 +197,13 @@ function parsePlayer(data){
     }
     cards.set(card.id, {
       level: normalizeCardLevel(card),
-      heroUnlocked: !!(card.evolutionLevel & 2)
+      heroUnlocked: !!(card.evolutionLevel & 2),
+      evolutionUnlocked: !!(card.evolutionLevel & 1)
     });
   }
-  return {name:data.name, tag:normalizeTag(data.tag), trophies:data.trophies, cards};
+  return {name:data.name, tag:normalizeTag(data.tag), trophies:data.trophies, cards,
+    requestId:typeof data._fetch?.request_id === "string" ? data._fetch.request_id : "",
+    fetchedAt:typeof data._fetch?.updated_at === "string" && Number.isFinite(Date.parse(data._fetch.updated_at)) ? data._fetch.updated_at : ""};
 }
 
 function showPlayerMessage(message, isError=false){
@@ -160,21 +213,43 @@ function showPlayerMessage(message, isError=false){
   box.textContent = message;
 }
 
+function dataUrl(filename){
+  // GitHub Pages does not rebuild on workflow commits using GITHUB_TOKEN.
+  // Read the latest public JSON directly from main when deployed, rather than a stale Pages copy.
+  const deployed = typeof location !== "undefined" && location.protocol === "https:" &&
+    !["localhost","127.0.0.1"].includes(location.hostname);
+  const base = deployed ? `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/data/` : "data/";
+  return base + filename + "?ts=" + Date.now();
+}
+
 async function loadMeta(){
   try{
-    const r = await fetch("data/meta_decks.json?ts=" + Date.now());
+    const r = await fetch(dataUrl("meta_decks.json"), {cache:"no-store"});
     if(!r.ok) throw new Error();
     const data = validateMeta(await r.json());
     META = data.decks;
-    document.getElementById("metaInfo").textContent =
-      `Сезон ${data.season} · ${(data.updated_at||"").slice(0,16).replace("T"," ")} UTC · ${META.length} колод`;
+    META_INFO = data;
+    const updated = data.updated_at.slice(0,16).replace("T"," ");
+    const stale = Date.now() - Date.parse(data.updated_at) > 48 * 3600000;
+    if(data.source === "official_ranked_battlelogs"){
+      const s = data.sample;
+      document.getElementById("metaInfo").textContent =
+        `Ranked · ${s.battle_count.toLocaleString("ru-RU")} боёв за ${s.window_hours} ч · ${META.length} вариантов · ${updated} UTC${stale ? " · данные устарели" : ""}`;
+      document.getElementById("metaStatus").textContent =
+        `Выборка по журналам ${s.players_fetched} рейтинговых игроков; не статистика всех игроков. Сортировка по надёжности учитывает число боёв.`;
+    }else{
+      document.getElementById("metaInfo").textContent = `Ручная база · ${META.length} колод · ${updated} UTC`;
+      document.getElementById("metaStatus").textContent = "Старая ручная подборка: проценты побед не подтверждены новым сборщиком. Запусти сбор меты.";
+    }
     buildArchetypes();
     renderDecks();
   }catch(e){
     META = [];
+    META_INFO = null;
     document.getElementById("metaInfo").textContent = "Не удалось загрузить корректные данные меты";
     buildArchetypes();
     renderDecks();
+    document.getElementById("metaStatus").textContent = "";
     console.error("Ошибка meta_decks.json:", e.message);
   }
 }
@@ -197,6 +272,9 @@ async function applyPlayer(){
 
   const btn = document.getElementById("btnFind");
   REQUESTED_TAG = tag;
+  // Correlate a new profile request with the generated file, even when requesting the same tag.
+  REQUESTED_ID = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+  const requestId = REQUESTED_ID;
   document.getElementById("tag").value = tag;
   PLAYER = null;
   renderDecks();
@@ -211,24 +289,57 @@ async function applyPlayer(){
         "Accept": "application/vnd.github+json",
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ event_type: "fetch-player", client_payload: { tag } })
+      body: JSON.stringify({ event_type: "fetch-player", client_payload: { tag, request_id:requestId } })
     });
-    if(!resp.ok) throw new Error("Ошибка GitHub API: " + resp.status);
+    if(!resp.ok) throw new Error(githubError(resp.status));
     showPlayerMessage("✅ Запрос отправлен. Через 20–30 сек нажми «Обновить».");
   }catch(e){
+    if(REQUESTED_ID === requestId) REQUESTED_ID = "";
     showPlayerMessage(e.message, true);
   }finally{
     btn.disabled = false;
   }
 }
 
-async function loadPlayer(expectedTag){
+function githubError(status){
+  if(status === 401) return "GitHub API 401: токен недействителен или истёк. Проверь PAT.";
+  if(status === 403 || status === 404) return "GitHub API " + status + ": проверь доступ токена к этому репозиторию (Contents: Read and write).";
+  return "Ошибка GitHub API: " + status;
+}
+
+async function requestMeta(){
+  const tokenInput = document.getElementById("githubToken");
+  const token = tokenInput.value.trim();
+  if(!token){ alert("Введи GitHub PAT для запуска сборщика"); tokenInput.focus(); return; }
+  const btn = document.getElementById("btnMeta");
+  const status = document.getElementById("metaStatus");
+  btn.disabled = true;
+  status.textContent = "Отправляем запрос на сбор рейтинговых боёв…";
   try{
-    const r = await fetch("data/player.json?ts=" + Date.now());
+    const resp = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/dispatches`, {
+      method:"POST",
+      headers:{"Authorization":`Bearer ${token}`, "Accept":"application/vnd.github+json", "Content-Type":"application/json"},
+      body:JSON.stringify({event_type:"fetch-meta"})
+    });
+    if(!resp.ok) throw new Error(githubError(resp.status));
+    status.textContent = "Сбор запущен. Подожди несколько минут, затем нажми «Обновить данные».";
+  }catch(e){
+    status.textContent = e.message;
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+async function loadPlayer(expectedTag, expectedRequest=""){
+  try{
+    const r = await fetch(dataUrl("player.json"), {cache:"no-store"});
     if(!r.ok) throw new Error("Профиль ещё не загружен");
     const p = parsePlayer(await r.json());
     if(expectedTag && p.tag !== expectedTag){
       throw new Error("Ожидаем данные игрока " + expectedTag + ". Обнови страницу позже.");
+    }
+    if(expectedRequest && p.requestId !== expectedRequest){
+      throw new Error("Свежий профиль ещё не готов. Обнови данные после завершения GitHub Actions.");
     }
     return p;
   }catch(e){
@@ -237,70 +348,114 @@ async function loadPlayer(expectedTag){
   }
 }
 
-function renderDecks(){
+function targetLevel(){
   const input = Number(document.getElementById("minLevel").value);
-  const minLevel = Number.isFinite(input) && input > 0
-    ? Math.min(MAX_CARD_LEVEL, Math.max(1, Math.floor(input))) : MAX_CARD_LEVEL;
+  if(Number.isFinite(input) && input > 0) return Math.min(MAX_CARD_LEVEL, Math.max(1, Math.floor(input)));
+  if(!PLAYER) return MAX_CARD_LEVEL;
+  const levels = [...PLAYER.cards.values()].map(c => c.level).sort((a,b) => b-a);
+  // Auto target = eighth-highest owned level (or lowest owned if fewer than eight).
+  return levels[Math.min(7, levels.length-1)] || MAX_CARD_LEVEL;
+}
+
+function evaluateDeck(d, player, target){
+  let ok=0, warn=0, bad=0, missingForms=0, levelDeficit=0, totalLevel=0;
+  const detail = d.cards.map((name, i) => {
+    const id = d.card_ids[i], card = player.cards.get(id), level = card?.level || 0;
+    const hero = !!d.hero_card_ids?.includes(id), evo = !!d.evolution_card_ids?.includes(id);
+    const missingHero = hero && !card?.heroUnlocked;
+    const missingEvo = evo && !card?.evolutionUnlocked;
+    const missing = missingHero || missingEvo;
+    if(missing) missingForms++;
+    levelDeficit += Math.max(0, target-level);
+    totalLevel += level;
+    let status;
+    if(!level){ bad++; status="bad"; }
+    else if(level >= target && !missing){ ok++; status="ok"; }
+    else { warn++; status="warn"; }
+    return {name, level, status, hero, evo, missingHero, missingEvo};
+  });
+  return {...d, detail, ok, warn, bad, missingForms, levelDeficit,
+    averageLevel:totalLevel/8, available:bad===0 && missingForms===0,
+    ready:ok===8};
+}
+
+function reliability(d){ return Number.isFinite(d.meta_score) ? d.meta_score : d.winrate; }
+
+function rankDecks(decks, sort, player){
+  const fit = (a,b) => (a.bad-b.bad) || (a.missingForms-b.missingForms) ||
+    (a.levelDeficit-b.levelDeficit) || (b.ok-a.ok) || (b.averageLevel-a.averageLevel);
+  const reliable = (a,b) => (reliability(b)-reliability(a)) || (b.games-a.games) || (b.winrate-a.winrate);
+  if(sort === "winrate") return decks.sort((a,b)=>(b.winrate-a.winrate) || reliable(a,b));
+  if(sort === "popular") return decks.sort((a,b)=>(b.games-a.games) || reliable(a,b));
+  if(sort === "fit" && player) return decks.sort((a,b)=>fit(a,b) || reliable(a,b));
+  return decks.sort(reliable);
+}
+
+function renderDecks(){
+  const minLevel = targetLevel();
   const q = document.getElementById("search").value.toLowerCase().trim();
   const arch = document.getElementById("archetype").value;
+  document.getElementById("fitFilter").disabled = !PLAYER;
+  const fitFilter = document.getElementById("fitFilter").value || "all";
+  const sort = document.getElementById("sortMode").value || "fit";
 
   let decks = META.filter(d => {
     if(arch && d.archetype !== arch) return false;
-    if(q && !d.cards.some(c => c.toLowerCase().includes(q))) return false;
+    if(q && ![d.name, d.archetype, ...d.cards, ...(d.card_names_en || [])].some(c => c.toLowerCase().includes(q))) return false;
     return true;
   });
 
   if(PLAYER){
-    decks = decks.map(d => {
-      let ok=0, warn=0, bad=0;
-      const detail = d.cards.map((name, i) => {
-        const id = d.card_ids[i];
-        const card = PLAYER.cards.get(id);
-        const lv = card?.level || 0;
-        const missingHero = d.hero_card_ids?.includes(id) && !card?.heroUnlocked;
-        if(lv >= minLevel && !missingHero){ ok++; return {name, level:lv, status:"ok"}; }
-        if(lv > 0){ warn++; return {name, level:lv, status:"warn", missingHero}; }
-        bad++; return {name, level:0, status:"bad"};
-      });
-      return {...d, detail, ok, warn, bad};
-    })
-    .filter(d => d.ok + d.warn >= 5)
-    .sort((a,b) => (b.ok-a.ok) || (b.ok+b.warn)-(a.ok+a.warn) || (b.winrate||0)-(a.winrate||0));
-  }else{
-    decks = decks.sort((a,b) => (b.winrate||0)-(a.winrate||0));
+    decks = decks.map(d => evaluateDeck(d, PLAYER, minLevel));
+    if(fitFilter === "available") decks = decks.filter(d => d.available);
+    if(fitFilter === "ready") decks = decks.filter(d => d.ready);
   }
+  rankDecks(decks, sort, PLAYER);
+  const live = META_INFO?.source === "official_ranked_battlelogs";
+  document.getElementById("resultTitle").textContent = PLAYER
+    ? `Подбор под игрока · уровень ${minLevel} · ${decks.length} вариантов`
+    : `Рейтинговые колоды · ${decks.length} вариантов`;
 
-  document.getElementById("decks").innerHTML = decks.map(d => {
-    const items = d.detail || d.cards.map(n => ({name:n, level:0, status:"neutral"}));
+  document.getElementById("decks").innerHTML = decks.slice(0,visibleLimit).map(d => {
+    const items = d.detail || d.cards.map((name,i) => ({name, level:0, status:"neutral", hero:!!d.hero_card_ids?.includes(d.card_ids[i]), evo:!!d.evolution_card_ids?.includes(d.card_ids[i])}));
     const cardsHtml = items.map(c => {
       const cls = PLAYER ? c.status : "";
       const lv = PLAYER ? (c.level ? `ур.${c.level}` : "нет") : "";
-      return `<div class="c ${cls}">${lv ? `<span class="lv">${lv}</span>` : ""}<div>${escapeHtml(c.name)}</div>${c.missingHero ? '<div>Герой закрыт</div>' : ''}</div>`;
+      const labels = (c.hero ? '<div class="form-label">Герой</div>' : '') + (c.evo ? '<div class="form-label">Эволюция</div>' : '');
+      return `<div class="c ${cls}${PLAYER ? " has-level" : ""}">${lv ? `<span class="lv">${lv}</span>` : ""}<div>${escapeHtml(c.name)}</div>${labels}${c.missingHero ? '<div class="warning">Герой закрыт</div>' : ''}${c.missingEvo ? '<div class="warning">Эво закрыта</div>' : ''}</div>`;
     }).join("");
     const wr = d.winrate;
     return `<div class="deck">
       <div class="deck-head">
         <div class="deck-title">${escapeHtml(d.name)}</div>
-        <div class="win">${wr.toFixed(1)}% побед</div>
+        <div class="win${wr < 50 ? " low" : ""}">${wr.toFixed(1)}% побед</div>
       </div>
       <div class="meta-line">
         ${d.archetype ? `<span class="pill">${escapeHtml(d.archetype)}</span>` : ""}
-        <span>⚡ ${d.avg_elixir.toFixed(1)}</span>
+        <span>⚡ ${d.avg_elixir === null ? "переменный" : d.avg_elixir.toFixed(1)}</span>
         ${d.games ? `<span>${d.games.toLocaleString("ru-RU")} игр</span>` : ""}
         ${d.source ? `<span>${escapeHtml(d.source)}</span>` : ""}
+        ${live && d.games < 10 ? '<span class="pill">Малая выборка</span>' : ""}
+        ${live ? `<span>${d.wins} В / ${d.losses} П / ${d.draws} Н</span>` : ""}
       </div>
+      ${PLAYER ? `<div class="compat"><strong class="${d.ready ? "" : "near"}">${d.ready ? "Готова к игре" : d.available ? "Все карты доступны" : "Нужны карты / формы"}</strong><span>${d.ok}/8 на уровне ${minLevel}</span><span>Средний ур. ${d.averageLevel.toFixed(1)}</span>${d.bad ? `<span>Нет карт: ${d.bad}</span>` : ""}${d.missingForms ? `<span>Закрытые формы: ${d.missingForms}</span>` : ""}${d.levelDeficit ? `<span>Не хватает уровней: ${d.levelDeficit}</span>` : ""}</div>` : ""}
       <div class="cards">${cardsHtml}</div>
-      ${d.hero_card_ids?.length ? '<div class="sub">После импорта выбери форму героя в соответствующем слоте.</div>' : ''}
+      ${d.hero_card_ids?.length || d.evolution_card_ids?.length ? '<div class="sub">После импорта проверь слоты героя и эволюций.</div>' : ''}
       <button class="copy" data-deck-link="${escapeHtml(d.deckLink)}">📋 Скопировать колоду</button>
     </div>`;
-  }).join("") || `<p class="sub">Ничего не найдено.</p>`;
+  }).join("") || `<p class="sub">${PLAYER && fitFilter !== "all" ? "Нет колод с такими требованиями. Выбери «Все варианты» или снизь целевой уровень." : "Ничего не найдено."}</p>`;
+  const more = document.getElementById("moreDecks");
+  more.style.display = decks.length > visibleLimit ? "block" : "none";
+  if(decks.length > visibleLimit) more.textContent = `Показать ещё ${Math.min(PAGE_SIZE, decks.length-visibleLimit)} из ${decks.length-visibleLimit}`;
 }
 
 async function refreshAll(){
   await loadMeta();
   const expectedTag = REQUESTED_TAG || normalizeTag(document.getElementById("tag").value);
-  const p = await loadPlayer(expectedTag);
-  if(REQUESTED_TAG && REQUESTED_TAG !== expectedTag) return;
+  const requestId = REQUESTED_ID;
+  const p = await loadPlayer(expectedTag, requestId);
+  if((REQUESTED_TAG && REQUESTED_TAG !== expectedTag) || REQUESTED_ID !== requestId) return;
+  if(p && requestId) REQUESTED_ID = "";
   PLAYER = p;
   if(p){
     const box = document.getElementById("playerBox");
@@ -308,15 +463,16 @@ async function refreshAll(){
     box.style.color = "";
     box.innerHTML = `<div class="row">
       <div><b>${escapeHtml(p.name)}</b> <span class="badge">${escapeHtml(p.tag)}</span></div>
-      <div class="badge">🏆 ${p.trophies}</div>
-    </div>`;
+      <div class="badge">🏆 ${p.trophies} · ${p.cards.size} карт</div>
+    </div>${p.fetchedAt ? `<div class="sub">Коллекция обновлена ${escapeHtml(p.fetchedAt.slice(0,16).replace("T"," "))} UTC</div>` : ""}`;
   }
   renderDecks();
 }
 
-document.getElementById("search").addEventListener("input", renderDecks);
-document.getElementById("archetype").addEventListener("change", renderDecks);
-document.getElementById("minLevel").addEventListener("change", renderDecks);
+function resetResults(){ visibleLimit = PAGE_SIZE; renderDecks(); }
+document.getElementById("search").addEventListener("input", resetResults);
+for(const id of ["archetype","minLevel","fitFilter","sortMode"]) document.getElementById(id).addEventListener("change", resetResults);
+document.getElementById("moreDecks").addEventListener("click", () => { visibleLimit += PAGE_SIZE; renderDecks(); });
 document.getElementById("decks").addEventListener("click", async event => {
   const button = event.target.closest("button[data-deck-link]");
   if(!button) return;

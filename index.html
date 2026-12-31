@@ -36,6 +36,7 @@
   .pill{background:#38333f;color:#e5d7f4;padding:4px 9px;border-radius:999px}
   .cards{display:grid!important;width:100%!important;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px;margin-top:14px;align-self:stretch}
   .c{position:relative;width:auto!important;min-width:0;border-radius:20px;padding:8px 6px 10px;text-align:center;font-size:.72rem;background:var(--surface-high);border:1px solid transparent;line-height:1.25;overflow:hidden}
+  .card-name{overflow-wrap:anywhere}
   .c img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;display:block;margin:0 auto 6px;max-height:150px}.c.no-art{padding-top:12px}
   .c .lv{position:absolute;top:7px;left:7px;z-index:1;background:#111318e8;border-radius:999px;padding:4px 7px;font-weight:750;font-size:.68rem}
   .c.ok{border-color:var(--green)} .c.warn{border-color:#fbbf24} .c.bad{border-color:var(--red);opacity:.7}
@@ -415,7 +416,7 @@ function renderDecks(){
       const labels = (c.hero ? '<div class="form-label">Герой</div>' : '') + (c.evo ? '<div class="form-label">Эволюция</div>' : '');
       const cardKey = d.card_keys?.[items.indexOf(c)];
       const image = cardKey ? `<img src="https://royaleapi.github.io/cr-api-assets/cards/${encodeURIComponent(cardKey)}.png" alt="" loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('no-art')">` : "";
-      return `<div class="c ${cls}${PLAYER ? " has-level" : ""}">${image}${lv ? `<span class="lv">${lv}</span>` : ""}<div>${labels}${c.missingHero ? '<div class="warning">Герой закрыт</div>' : ''}${c.missingEvo ? '<div class="warning">Эво закрыта</div>' : ''}</div>`;
+      return `<div class="c ${cls}${PLAYER ? " has-level" : ""}">${image}${lv ? `<span class="lv">${lv}</span>` : ""}<div class="card-name">${escapeHtml(c.name)}</div>${labels}${c.missingHero ? '<div class="warning">Герой закрыт</div>' : ''}${c.missingEvo ? '<div class="warning">Эво закрыта</div>' : ''}</div>`;
     }).join("");
     const wr = d.winrate;
     return `<div class="deck">

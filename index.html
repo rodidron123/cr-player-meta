@@ -40,8 +40,9 @@
   .c .lv{position:absolute;top:10px;left:10px;z-index:1;background:#17141ee8;border-radius:999px;padding:5px 8px;font-weight:750;font-size:.68rem}.c.ok{border-color:var(--green)}.c.warn{border-color:#fbbf24}.c.bad{border-color:var(--red);opacity:.82}
   .copy{margin-top:16px;width:100%;min-height:54px;border:0;background:var(--primary);color:#332843;border-radius:20px}.compat{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0;font-size:.82rem}.compat strong{color:var(--green)}.compat .near{color:#fbbf24}
   .c.has-level{padding-top:27px}.form-label{font-size:.67rem;color:#d5c3ff;margin-top:4px}.c .warning{color:#fbbf24}#moreDecks{display:none;width:100%;font-weight:750;cursor:pointer;margin:8px 0 16px;background:#2b2634;color:#e7d3ff;border-radius:20px}
+  .leaderboard{margin:0 0 34px;padding:24px;border:1px solid #554767;border-radius:30px;background:linear-gradient(145deg,#241e31,#1d1a26);box-shadow:0 18px 48px #0a071344}.leaderboard-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.leaderboard-head .section-title{margin:7px 0}.leaderboard-note{margin:5px 0 0;color:var(--muted);font-size:.84rem}.leaderboard-mark{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:22px;background:#d7b8ff;color:#35204e;font-size:2rem;transform:rotate(7deg)}.leader-list{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.leader-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"rank info score" "rank info pick";align-items:center;gap:4px 12px;padding:13px;border-radius:20px;background:#302b39;border:1px solid #403a48;min-width:0}.leader-rank{grid-area:rank;display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:#49345e;color:#ead6ff;font-weight:850}.leader-info{grid-area:info;display:flex;flex-direction:column;min-width:0;gap:3px}.leader-info b,.leader-info span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.leader-info span{color:var(--muted);font-size:.75rem}.leader-score{grid-area:score;color:#d9b8ff;font-size:.74rem;font-weight:800;text-align:right}.leader-pick{grid-area:pick;width:auto;min-height:32px;padding:5px 10px;border:0;border-radius:12px;background:#d7b8ff;color:#2c1744;font-size:.72rem}.leaderboard #morePlayers{margin-top:14px;min-height:46px}
   @media(max-width:820px){main{padding:0 20px 48px}.hero{min-height:520px}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.c{min-height:170px}.c img{height:130px}}
-  @media(max-width:520px){main{padding:0 14px 36px}.hero{min-height:530px;padding:66px 8px 52px}.hero:before{width:86vw;height:86vw;left:-42%;top:-9%}.hero:after{width:76vw;height:76vw;right:-34%;bottom:-8%}.hero-mark{width:112px;height:112px;margin:22px auto 20px}.hero-mark svg{width:66px;height:66px}h1{font-size:clamp(2.75rem,14vw,4.2rem)}.hero-copy{font-size:1rem}.control-panel{padding:18px;border-radius:25px}.control-grid{grid-template-columns:1fr;gap:13px}.field.search-field,.field.token-field,.btn-find,.btn-refresh{grid-column:auto}.deck{padding:16px;border-radius:24px}.deck-head{align-items:flex-start}.win{padding:7px 9px;font-size:.72rem}.cards{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))!important}.c{min-height:160px;padding:9px 7px 11px;border-radius:18px;font-size:.7rem}.c img{width:min(100%,124px);height:118px}.c.no-art{min-height:160px}.meta-line{font-size:.72rem}}
+  @media(max-width:520px){.leaderboard{padding:16px;border-radius:24px}.leader-list{grid-template-columns:1fr}.leaderboard-mark{width:50px;height:50px;font-size:1.6rem}.leader-item{grid-template-columns:34px minmax(0,1fr) auto}main{padding:0 14px 36px}.hero{min-height:530px;padding:66px 8px 52px}.hero:before{width:86vw;height:86vw;left:-42%;top:-9%}.hero:after{width:76vw;height:76vw;right:-34%;bottom:-8%}.hero-mark{width:112px;height:112px;margin:22px auto 20px}.hero-mark svg{width:66px;height:66px}h1{font-size:clamp(2.75rem,14vw,4.2rem)}.hero-copy{font-size:1rem}.control-panel{padding:18px;border-radius:25px}.control-grid{grid-template-columns:1fr;gap:13px}.field.search-field,.field.token-field,.btn-find,.btn-refresh{grid-column:auto}.deck{padding:16px;border-radius:24px}.deck-head{align-items:flex-start}.win{padding:7px 9px;font-size:.72rem}.cards{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))!important}.c{min-height:160px;padding:9px 7px 11px;border-radius:18px;font-size:.7rem}.c img{width:min(100%,124px);height:118px}.c.no-art{min-height:160px}.meta-line{font-size:.72rem}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -82,6 +83,11 @@
 </div>
 </section>
 
+<section class="leaderboard" id="leaderboardSection" hidden aria-label="Рейтинг игроков">
+  <div class="leaderboard-head"><div><div class="eyebrow">Глобальный Ranked</div><h2 class="section-title">Топ игроков</h2><p class="leaderboard-note" id="leaderboardNote"></p></div><div class="leaderboard-mark" aria-hidden="true">♛</div></div>
+  <ol class="leader-list" id="leaderboard"></ol>
+  <button id="morePlayers" type="button">Показать ещё игроков</button>
+</section>
 <div class="player-box" id="playerBox"></div>
 <div class="section-title" id="resultTitle">Рейтинговые колоды</div>
 <div id="decks"></div>
@@ -100,6 +106,7 @@ let REQUESTED_ID = "";
 const MAX_CARD_LEVEL = 16;
 const PAGE_SIZE = 24;
 let visibleLimit = PAGE_SIZE;
+let leaderboardLimit = 10;
 
 function escapeHtml(value){
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
@@ -124,6 +131,12 @@ function validateMeta(data){
       data.sample.observations > data.sample.battle_count * 2 ||
       data.sample.unique_variants < data.decks.length)){
     throw new Error("Некорректная статистика выборки");
+  }
+  if(data.top_players !== undefined && (!Array.isArray(data.top_players) || data.top_players.length > 200 ||
+     !data.top_players.every(p => p && Number.isInteger(p.rank) && p.rank > 0 && typeof p.name === "string" && p.name.trim() &&
+       typeof p.tag === "string" && /^#[0289PYLQGRJCUV]{3,}$/.test(p.tag) &&
+       (p.score === null || (Number.isInteger(p.score) && p.score >= 0)) && typeof p.clan === "string"))) {
+    throw new Error("Некорректный рейтинг игроков");
   }
   const seenVariants = new Set();
   for(const d of data.decks){
@@ -234,16 +247,41 @@ async function loadMeta(){
       document.getElementById("metaStatus").textContent = "Старая ручная подборка: проценты побед не подтверждены новым сборщиком. Запусти сбор меты.";
     }
     buildArchetypes();
+    renderLeaderboard();
     renderDecks();
   }catch(e){
     META = [];
     META_INFO = null;
     document.getElementById("metaInfo").textContent = "Не удалось загрузить корректные данные меты";
     buildArchetypes();
+    renderLeaderboard();
     renderDecks();
     document.getElementById("metaStatus").textContent = "";
     console.error("Ошибка meta_decks.json:", e.message);
   }
+}
+
+function renderLeaderboard(){
+  const section = document.getElementById("leaderboardSection");
+  const players = META_INFO?.top_players;
+  if(!Array.isArray(players) || !players.length){
+    section.hidden = false;
+    document.getElementById("leaderboardNote").textContent = "Список появится после обновления меты. Нажми «Собрать актуальную мету» выше.";
+    document.getElementById("leaderboard").innerHTML = "";
+    document.getElementById("morePlayers").style.display = "none";
+    return;
+  }
+  section.hidden = false;
+  const season = META_INFO.leaderboard_season;
+  document.getElementById("leaderboardNote").textContent = season === "current"
+    ? `Глобальный рейтинг · ${players.length} игроков · обновлён вместе с метой`
+    : `Последний доступный сезон ${season || "Ranked"} · ${players.length} игроков`;
+  document.getElementById("leaderboard").innerHTML = players.slice(0, leaderboardLimit).map((p, i) =>
+    `<li class="leader-item"><span class="leader-rank">${p.rank || i + 1}</span><div class="leader-info"><b>${escapeHtml(p.name)}</b><span>${escapeHtml(p.tag)}${p.clan ? ` · ${escapeHtml(p.clan)}` : ""}</span></div><span class="leader-score">${p.score === null ? "Ranked" : p.score.toLocaleString("ru-RU") + " оч."}</span><button class="leader-pick" type="button" data-player-tag="${escapeHtml(p.tag)}">Подобрать</button></li>`
+  ).join("");
+  const more = document.getElementById("morePlayers");
+  more.style.display = players.length > leaderboardLimit ? "block" : "none";
+  more.textContent = `Показать ещё ${Math.min(10, players.length - leaderboardLimit)} игроков`;
 }
 
 function buildArchetypes(){
@@ -467,6 +505,14 @@ function resetResults(){ visibleLimit = PAGE_SIZE; renderDecks(); }
 document.getElementById("search").addEventListener("input", resetResults);
 for(const id of ["archetype","minLevel","fitFilter","sortMode"]) document.getElementById(id).addEventListener("change", resetResults);
 document.getElementById("moreDecks").addEventListener("click", () => { visibleLimit += PAGE_SIZE; renderDecks(); });
+document.getElementById("morePlayers").addEventListener("click", () => { leaderboardLimit += 10; renderLeaderboard(); });
+document.getElementById("leaderboard").addEventListener("click", event => {
+  const button = event.target.closest("button[data-player-tag]");
+  if(!button) return;
+  document.getElementById("tag").value = button.dataset.playerTag;
+  document.querySelector(".control-panel").scrollIntoView({behavior:"smooth", block:"center"});
+  document.getElementById("tag").focus({preventScroll:true});
+});
 document.getElementById("decks").addEventListener("click", async event => {
   const button = event.target.closest("button[data-deck-link]");
   if(!button) return;
@@ -482,3 +528,4 @@ loadMeta();
 </script>
 </body>
 </html>
+
